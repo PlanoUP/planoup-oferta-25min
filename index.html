@@ -10,531 +10,305 @@
 
 <!-- Open Graph -->
 <meta property="og:title" content="Controle Seu Dinheiro em 25 Minutos | PlanoUP">
-<meta property="og:description" content="Seu dinheiro não some. Você só ainda não viu para onde ele está indo. Descubra em 25 minutos.">
+<meta property="og:description" content="Seu salário some e você não sabe para onde? Descubra em cerca de 25 minutos, com um painel simples e visual.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="PlanoUP">
-<meta name="theme-color" content="#1B1712">
+<meta name="theme-color" content="#F6F7F3">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
+<link rel="preload" as="image" href="images/app-celular-360.webp" imagesrcset="images/app-celular-360.webp 360w, images/app-celular-720.webp 720w" imagesizes="(min-width:768px) 300px, 76vw" fetchpriority="high">
 <style>
 :root{
-  --bg-paper:#F6F1E6;
-  --bg-paper-2:#EFE8D8;
-  --ink:#1B1712;
-  --ink-70: rgba(27,23,18,0.7);
-  --ink-50: rgba(27,23,18,0.5);
-  --ink-15: rgba(27,23,18,0.15);
-  --gold:#F2A71B;
-  --gold-dark:#C9860E;
-  --petrol:#1F6F5C;
-  --petrol-light:#2C8C74;
-  --paper-on-dark: rgba(246,241,230,0.9);
-  --paper-on-dark-60: rgba(246,241,230,0.6);
-  --paper-on-dark-30: rgba(246,241,230,0.14);
-
-  --font-display: 'Fraunces', Georgia, serif;
-  --font-body: 'Public Sans', -apple-system, sans-serif;
-  --font-mono: 'IBM Plex Mono', 'Courier New', monospace;
-
-  --container: 1180px;
-  --radius: 16px;
+  --bg:#F6F7F3; --surface:#FFFFFF; --surface-2:#EEF1EA;
+  --ink:#0E1B14; --ink-2:#34423A; --muted:#5F6D65; --line:#E2E7DF;
+  --green:#0E6B43; --green-700:#0A5434; --green-900:#08311F;
+  --lime:#B8EE4A; --lime-soft:#EDF9D3;
+  --red:#B42318; --amber:#B7791F;
+  --radius:18px; --radius-lg:24px;
+  --shadow-sm:0 1px 2px rgba(14,27,20,.06),0 1px 1px rgba(14,27,20,.04);
+  --shadow:0 12px 32px -12px rgba(14,27,20,.18),0 2px 6px rgba(14,27,20,.05);
+  --font:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --safe-b:env(safe-area-inset-bottom,0px);
 }
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3{margin:0;letter-spacing:-.022em;line-height:1.12;font-weight:750}
+p{margin:0}
+.wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 20px}
+.num{font-variant-numeric:tabular-nums}
+.muted{color:var(--muted);font-weight:500}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
-*{box-sizing:border-box; margin:0; padding:0;}
-html{scroll-behavior:smooth;}
-body{
-  font-family: var(--font-body);
-  background: var(--bg-paper);
-  color: var(--ink);
-  -webkit-font-smoothing:antialiased;
-  overflow-x:hidden;
+/* botões */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:0 24px;border-radius:14px;font:600 16px/1.2 var(--font);text-decoration:none;border:0;cursor:pointer;transition:transform .15s ease,background-color .15s ease,box-shadow .15s ease;-webkit-tap-highlight-color:transparent}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:var(--green);color:#fff;box-shadow:0 8px 20px -8px rgba(14,107,67,.55)}
+.btn-primary:hover{background:var(--green-700)}
+.btn-outline{background:var(--surface);color:var(--ink);border:1.5px solid var(--line)}
+.btn-outline:hover{border-color:var(--ink-2)}
+.btn-block{width:100%}
+.btn svg{flex:none}
+:focus-visible{outline:3px solid var(--lime);outline-offset:3px;border-radius:10px}
+
+/* cabeçalho */
+.site-header{position:sticky;top:0;z-index:40;background:rgba(246,247,243,.86);-webkit-backdrop-filter:saturate(160%) blur(12px);backdrop-filter:saturate(160%) blur(12px);border-bottom:1px solid transparent;transition:border-color .2s}
+.site-header.scrolled{border-bottom-color:var(--line)}
+.site-header .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{display:flex;align-items:center;gap:9px;font-weight:750;font-size:19px;letter-spacing:-.02em;text-decoration:none}
+.logo-mark{width:30px;height:30px;border-radius:9px;background:var(--green-900);display:grid;place-items:center}
+.logo b{color:var(--green)}
+.header-link{font-size:14px;font-weight:600;text-decoration:none;padding:10px 14px;border-radius:10px;background:var(--surface);border:1px solid var(--line);min-height:44px;display:inline-flex;align-items:center}
+
+/* hero */
+.hero{padding:28px 0 0;overflow:hidden}
+.hero-grid{display:grid;gap:28px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:650;letter-spacing:.08em;color:var(--green);text-transform:uppercase}
+.eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 3px var(--lime-soft)}
+.hero h1{font-size:clamp(31px,8.4vw,56px);margin:14px 0 14px}
+.hero h1 em{font-style:normal;color:var(--green)}
+.hero-sub{font-size:18px;color:var(--ink-2);line-height:1.5;max-width:540px}
+.hero-desc{font-size:16px;color:var(--muted);margin-top:10px;max-width:520px}
+.price-line{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;margin:22px 0 14px}
+.price-line .from{font-size:14px;color:var(--muted)}
+.price-line .value{font-size:30px;font-weight:750;letter-spacing:-.02em}
+.price-line .note{font-size:14px;color:var(--muted);flex-basis:100%}
+.trust{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:16px;padding:0;list-style:none;font-size:14px;color:var(--ink-2)}
+.trust li{display:inline-flex;align-items:center;gap:6px}
+.trust svg{color:var(--green)}
+.hero-visual{position:relative;display:flex;justify-content:center;padding-top:6px}
+.phone{position:relative;width:min(76vw,300px);border-radius:44px;padding:10px;background:#111;box-shadow:0 40px 80px -30px rgba(8,49,31,.45),inset 0 0 0 1.5px #3a3a3a}
+.phone img{border-radius:34px;width:100%}
+.hero .phone-crop{max-height:440px;overflow:hidden;-webkit-mask-image:linear-gradient(#000 72%,transparent);mask-image:linear-gradient(#000 72%,transparent)}
+.chip{position:absolute;z-index:3;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 12px;box-shadow:var(--shadow);font-size:12px;color:var(--muted);line-height:1.3}
+.chip strong{display:block;font-size:15px;color:var(--ink)}
+.chip-1{left:0;top:70px}
+.chip-2{right:0;top:210px}
+.chip .up{color:var(--green)}
+.demo-tag{font-size:11px;color:var(--muted);text-align:center;margin-top:8px}
+
+/* seções */
+section{padding:64px 0}
+.section-head{max-width:640px;margin-bottom:28px}
+.section-head.center{margin-left:auto;margin-right:auto;text-align:center}
+.kicker{font-size:13px;font-weight:650;color:var(--green);letter-spacing:.06em;text-transform:uppercase;margin-bottom:10px}
+h2{font-size:clamp(26px,6.4vw,40px)}
+.lead{font-size:17px;color:var(--ink-2);margin-top:12px}
+.tone{background:var(--surface)}
+.dark{background:var(--green-900);color:#E9F2EC}
+.dark .lead,.dark .muted{color:#B9CCBF}
+.dark .kicker{color:var(--lime)}
+
+/* extrato */
+.statement-grid{display:grid;gap:28px;align-items:center}
+.statement{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);box-shadow:var(--shadow);overflow:hidden}
+.statement-top{display:flex;justify-content:space-between;align-items:center;padding:16px 18px;border-bottom:1px solid var(--line)}
+.statement-top b{font-size:15px}
+.tag{font-size:11px;font-weight:600;color:var(--muted);background:var(--surface-2);border-radius:999px;padding:4px 9px}
+.tx{display:flex;align-items:center;gap:12px;padding:13px 18px;border-bottom:1px solid var(--line)}
+.tx:last-of-type{border-bottom:0}
+.tx-ic{width:38px;height:38px;border-radius:12px;background:var(--surface-2);display:grid;place-items:center;flex:none;color:var(--ink-2)}
+.tx-name{font-weight:600;font-size:15px;line-height:1.25}
+.tx-meta{font-size:13px;color:var(--muted)}
+.tx-val{margin-left:auto;font-weight:650;font-size:15px;color:var(--red);white-space:nowrap}
+.statement-sum{background:var(--ink);color:#fff;padding:16px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.statement-sum span{font-size:13px;color:#B8C2BC;display:block}
+.statement-sum strong{font-size:22px;letter-spacing:-.02em}
+.statement-sum .year{text-align:right}
+.statement-sum .year strong{color:var(--lime);font-size:18px}
+.quote{margin-top:22px;padding-left:16px;border-left:3px solid var(--lime);font-size:18px;font-weight:600;color:var(--ink)}
+
+/* produto */
+.laptop{background:#151816;border-radius:18px 18px 6px 6px;padding:10px 10px 12px;box-shadow:0 40px 70px -35px rgba(8,49,31,.5)}
+.laptop img{border-radius:8px}
+.laptop-base{height:12px;margin:0 -2%;background:linear-gradient(#cfd4cf,#a9b0aa);border-radius:0 0 14px 14px}
+.features{display:grid;gap:14px;margin-top:28px}
+.feature{display:flex;gap:14px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+.f-ic{width:42px;height:42px;border-radius:12px;background:var(--lime-soft);color:var(--green-700);display:grid;place-items:center;flex:none}
+.feature h3{font-size:16px;letter-spacing:-.01em}
+.feature p{font-size:15px;color:var(--muted);margin-top:3px}
+
+/* demonstração */
+.demo{display:grid;gap:20px}
+.demo-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);padding:20px;box-shadow:var(--shadow-sm)}
+.demo-badge{display:inline-flex;gap:6px;align-items:center;font-size:12px;font-weight:600;color:var(--amber);background:#FFF6E5;border-radius:999px;padding:5px 10px;margin-bottom:14px}
+.field{margin-bottom:18px}
+.field:last-child{margin-bottom:0}
+.field-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:6px}
+.field label{font-size:15px;font-weight:600}
+.field output{font-weight:700;font-size:16px;white-space:nowrap}
+.field label small{display:block;font-size:12.5px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;cursor:pointer;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:99px;background:linear-gradient(to right,var(--c,var(--green)) 0 var(--p,50%),var(--surface-2) var(--p,50%))}
+input[type=range]::-moz-range-track{height:8px;border-radius:99px;background:var(--surface-2)}
+input[type=range]::-moz-range-progress{height:8px;border-radius:99px;background:var(--c,var(--green))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:#fff;border:2px solid var(--c,var(--green));margin-top:-9px;box-shadow:0 2px 6px rgba(0,0,0,.18)}
+input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#fff;border:2px solid var(--c,var(--green))}
+.bar{display:flex;height:16px;border-radius:99px;overflow:hidden;background:var(--surface-2);margin:6px 0 12px}
+.bar span{display:block;height:100%;transition:width .25s ease}
+.legend{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;padding:0;margin:0;list-style:none;font-size:13px;color:var(--muted)}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:6px;vertical-align:middle}
+.leftover{display:flex;justify-content:space-between;align-items:center;margin-top:16px;padding:14px 16px;border-radius:14px;background:var(--lime-soft)}
+.leftover span{font-size:14px;color:var(--ink-2)}
+.leftover strong{font-size:22px;letter-spacing:-.02em}
+.leftover.neg{background:#FDECEA}
+.leftover.neg strong{color:var(--red)}
+.pots{display:grid;gap:10px;margin-top:16px}
+.pot{border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.pot-top{display:flex;justify-content:space-between;font-size:14px;font-weight:600}
+.pot-top small{font-weight:500;color:var(--muted)}
+.pot-line{font-size:13px;color:var(--muted);margin-top:4px}
+.pot-line b{color:var(--ink)}
+.ok{color:var(--green)!important}.warn{color:var(--amber)!important}.bad{color:var(--red)!important}
+.demo-note{font-size:12.5px;color:var(--muted);margin-top:14px}
+
+/* como funciona */
+.steps{display:grid;gap:14px;counter-reset:s;padding:0;margin:0;list-style:none}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;display:flex;gap:14px}
+.step::before{counter-increment:s;content:counter(s);flex:none;width:36px;height:36px;border-radius:50%;background:var(--green);color:#fff;font-weight:700;display:grid;place-items:center}
+.step h3{font-size:17px}
+.step p{font-size:15px;color:var(--muted);margin-top:4px}
+.no-need{margin-top:18px;padding:16px 18px;border-radius:var(--radius);background:var(--surface-2);font-size:15px;color:var(--ink-2)}
+.no-need b{color:var(--ink)}
+
+/* o que você recebe */
+.items{display:grid;gap:14px}
+.item{display:grid;grid-template-columns:76px 1fr;gap:16px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+.item.main{border-color:var(--green);box-shadow:0 0 0 3px var(--lime-soft)}
+.cover{height:92px;border-radius:10px;position:relative;overflow:hidden;box-shadow:0 8px 16px -8px rgba(0,0,0,.35)}
+.cover-app{background:#111;padding:4px;border-radius:14px}
+.cover-app img{border-radius:10px;height:84px;width:100%;object-fit:cover;object-position:top}
+.cover-ebook{background:linear-gradient(160deg,#0E6B43,#08311F);color:#fff;padding:10px 8px;font-size:9px;font-weight:700;line-height:1.2}
+.cover-ebook::after{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:rgba(0,0,0,.25)}
+.cover-ebook span{display:block;color:var(--lime);font-size:8px;margin-bottom:4px;letter-spacing:.05em}
+.cover-planner{background:#F2EFE6;border:1px solid #DCD6C6;padding:9px 8px;font-size:9px;font-weight:700;color:var(--ink)}
+.cover-planner span{display:block;font-size:20px;color:var(--green)}
+.item-tag{font-size:11.5px;font-weight:650;color:var(--green);text-transform:uppercase;letter-spacing:.05em}
+.item h3{font-size:17px;margin-top:2px}
+.item p{font-size:14.5px;color:var(--muted);margin-top:3px}
+.extra{margin-top:22px;border-radius:var(--radius-lg);background:var(--green-900);color:#E9F2EC;overflow:hidden}
+.extra-body{padding:22px 20px}
+.extra h3{font-size:21px;color:#fff}
+.extra p{color:#B9CCBF;font-size:15px;margin-top:8px}
+.extra ul{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+.extra li{display:flex;gap:10px;font-size:15px}
+.extra li svg{color:var(--lime);flex:none;margin-top:3px}
+.extra-img{padding:0 20px 20px}
+.extra-img img{border-radius:12px;border:1px solid rgba(255,255,255,.12)}
+.extra-img figcaption{font-size:12.5px;color:#9FB5A8;margin-top:8px}
+
+/* planos */
+.plans-grid{display:grid;gap:16px;align-items:start}
+.plan-card{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);padding:22px 20px;cursor:pointer;transition:border-color .15s,box-shadow .15s}
+.plan-card:hover{border-color:#C8D0C6}
+.plan-card.featured{border:2px solid var(--green);box-shadow:var(--shadow)}
+.plan-badge{position:absolute;top:-12px;left:20px;background:var(--green);color:#fff;font-size:12px;font-weight:650;padding:5px 11px;border-radius:999px}
+.plan-name{font-size:19px;font-weight:750;letter-spacing:-.01em}
+.plan-for{font-size:14.5px;color:var(--muted);margin-top:4px}
+.plan-price{display:flex;align-items:baseline;gap:10px;margin:16px 0 2px}
+.plan-price .old{font-size:14px;color:var(--muted);text-decoration:line-through}
+.plan-price .now{font-size:36px;font-weight:800;letter-spacing:-.03em}
+.plan-once{font-size:13.5px;color:var(--muted)}
+.plan-diff{display:inline-block;margin-top:10px;font-size:13.5px;font-weight:600;color:var(--green-700);background:var(--lime-soft);border-radius:8px;padding:5px 9px}
+.checks{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:9px}
+.checks li{display:flex;gap:10px;font-size:15px;line-height:1.4}
+.checks svg{color:var(--green);flex:none;margin-top:2px}
+.checks .plus svg{color:var(--green-700)}
+.plan-sep{font-size:12.5px;font-weight:650;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin:16px 0 0}
+.plan-card .btn{margin-top:20px;width:100%}
+.plan-trust{font-size:12.5px;color:var(--muted);text-align:center;margin-top:10px}
+details.more{margin-top:12px;font-size:14px}
+details.more summary{cursor:pointer;color:var(--green-700);font-weight:600;list-style:none;min-height:44px;display:flex;align-items:center}
+details.more summary::-webkit-details-marker{display:none}
+details.more summary::after{content:"+";margin-left:6px}
+details.more[open] summary::after{content:"−"}
+details.more p{color:var(--muted);font-size:14px;margin-bottom:6px}
+
+/* garantia */
+.guarantee{display:grid;gap:20px;align-items:center}
+.seal{width:108px;height:108px;border-radius:50%;border:2px dashed var(--lime);display:grid;place-items:center;text-align:center;color:#fff;font-weight:750;line-height:1.05}
+.seal b{font-size:36px;display:block}
+.seal small{font-size:11px;font-weight:600;color:var(--lime);letter-spacing:.06em}
+.g-list{display:grid;gap:12px;list-style:none;padding:0;margin:20px 0 0}
+.g-list li{display:flex;gap:12px;font-size:15px;color:#D5E3DA}
+.g-list li b{color:#fff;display:block}
+.g-list svg{color:var(--lime);flex:none;margin-top:3px}
+
+/* FAQ */
+.faq{max-width:760px;margin:0 auto}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;padding:18px 36px 18px 0;font-weight:600;font-size:16px;position:relative;min-height:48px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";position:absolute;right:6px;top:50%;width:10px;height:10px;border-right:2px solid var(--ink-2);border-bottom:2px solid var(--ink-2);transform:translateY(-70%) rotate(45deg);transition:transform .2s}
+.faq details[open] summary::after{transform:translateY(-30%) rotate(-135deg)}
+.faq details p{padding:0 0 18px;color:var(--ink-2);font-size:15.5px}
+
+/* final */
+.final{text-align:center}
+.final h2{max-width:640px;margin:0 auto}
+.final .lead{max-width:520px;margin:14px auto 0}
+.final .btn{margin-top:26px;min-width:min(100%,340px)}
+.final-price{margin-top:12px;font-size:14px;color:#B9CCBF}
+
+footer{padding:36px 0 calc(110px + var(--safe-b));font-size:13px;color:var(--muted);text-align:center}
+footer p+p{margin-top:8px}
+
+/* barra fixa */
+.sticky-cta{position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(255,255,255,.96);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:10px 16px calc(10px + var(--safe-b));display:flex;align-items:center;justify-content:space-between;gap:12px;transform:translateY(110%);transition:transform .25s ease;will-change:transform}
+.sticky-cta.visible{transform:translateY(0)}
+.sticky-cta.visible.hide-for-cta{transform:translateY(110%)}
+.sticky-cta .s-from{font-size:12px;color:var(--muted);line-height:1.2}
+.sticky-cta .s-price{font-size:20px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.sticky-cta .btn{min-height:48px;padding:0 20px;font-size:15px}
+
+/* revelação suave */
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s ease}
+.reveal.in-view{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+
+@media (max-width:359px){
+  .wrap{padding:0 16px}
+  .hero h1{font-size:28px}
+  .chip{display:none}
+  .item{grid-template-columns:64px 1fr;gap:12px}
+  .plan-price .now{font-size:32px}
+  .btn{padding:0 16px;font-size:15px}
 }
-img{max-width:100%; display:block;}
-button{font-family:inherit; cursor:pointer; border:none; background:none;}
-a{color:inherit; text-decoration:none;}
-.wrap{max-width:var(--container); margin:0 auto; padding:0 20px;}
-@media(min-width:768px){ .wrap{padding:0 40px;} }
-
-/* rounded "card-soft" treatment, matching the reference layout's rounded
-   cards/pill buttons/circle badges instead of the old sharp receipt edges */
-.receipt, .big-receipt, .teaser-card, .premium-card, .deliver-card,
-.problem-card, .step-card, .accordion-item,
-.compare-table, .chip, .problem-list li, .negative-list li {
-  border-radius: var(--radius);
+@media (min-width:768px){
+  section{padding:88px 0}
+  .hero{padding:56px 0 24px}
+  .hero-grid{grid-template-columns:1.1fr .9fr;align-items:center}
+  .hero-cta-row{display:flex;gap:16px;align-items:center}
+  .hero .btn-primary{min-width:300px}
+  .hero .phone-crop{max-height:none;-webkit-mask-image:none;mask-image:none}
+  .phone{width:300px}
+  .chip-1{left:-10px}.chip-2{right:-10px}
+  .statement-grid{grid-template-columns:1fr 1fr;gap:56px}
+  .features{grid-template-columns:1fr 1fr}
+  .demo{grid-template-columns:1fr 1fr;align-items:start}
+  .steps{grid-template-columns:repeat(3,1fr)}
+  .step{flex-direction:column}
+  .items{grid-template-columns:repeat(3,1fr)}
+  .item{grid-template-columns:1fr}
+  .item .cover{height:150px}
+  .item .cover-ebook,.item .cover-planner{width:116px;margin:0 auto;font-size:11px}
+  .cover-app img{height:142px}
+  .extra{display:grid;grid-template-columns:1fr 1.1fr;align-items:center}
+  .extra-img{padding:24px}
+  .plans-grid{grid-template-columns:1fr 1fr;max-width:880px;margin:0 auto}
+  .guarantee{grid-template-columns:auto 1fr;gap:40px}
+  .sticky-cta{display:none}
+  footer{padding-bottom:40px}
 }
-.chip, .problem-list li, .negative-list li { border-radius: 12px; }
-.premium-card { border-radius: 14px; }
-.compare-table{ overflow:hidden; }
-
-.eyebrow{
-  font-family: var(--font-mono);
-  font-size: 12px;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  font-weight: 500;
+@media (min-width:1100px){
+  .hero h1{font-size:58px}
+  .phone{width:320px}
 }
-.serif{font-family: var(--font-display);}
-.mono{font-family: var(--font-mono);}
-
-.underline-draw{
-  position:relative;
-  display:inline;
-  background-image: linear-gradient(var(--gold), var(--gold));
-  background-repeat:no-repeat;
-  background-size: 0% 3px;
-  background-position: 0 100%;
-  padding-bottom: 2px;
-  transition: background-size 1.1s cubic-bezier(.2,.7,.3,1);
-}
-.underline-draw.in-view{ background-size: 100% 3px; }
-
-.reveal{ opacity:0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
-.reveal.in-view{ opacity:1; transform:none; }
-.reveal-delay-1.in-view{ transition-delay:.08s; }
-.reveal-delay-2.in-view{ transition-delay:.16s; }
-.reveal-delay-3.in-view{ transition-delay:.24s; }
-
-@media (prefers-reduced-motion: reduce){
-  html{scroll-behavior:auto;}
-  .reveal, .underline-draw, .receipt-row, .btn, .accordion-panel{ transition:none !important; }
-  .reveal{opacity:1; transform:none;}
-}
-
-.btn{
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  gap:10px;
-  font-family: var(--font-body);
-  font-weight:700;
-  font-size:15px;
-  letter-spacing:0.01em;
-  padding:17px 26px;
-  border-radius: 999px;
-  transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
-  text-align:center;
-  line-height:1.2;
-}
-.btn-gold{
-  background: var(--gold);
-  color: var(--ink);
-  box-shadow: 0 1px 0 rgba(0,0,0,0.06);
-}
-.btn-gold:hover{ background: var(--gold-dark); transform: translateY(-1px); box-shadow: 0 8px 20px rgba(242,167,27,0.28); }
-.btn-outline{
-  background:transparent;
-  border:1.5px solid var(--paper-on-dark-30);
-  color: var(--paper-on-dark);
-}
-.btn-outline:hover{ border-color: var(--gold); color: var(--gold); }
-.btn-block{ width:100%; }
-
-.price-badge{
-  display:inline-flex;
-  flex-direction:column;
-  gap:6px;
-  padding:16px 20px;
-  border:1px solid var(--ink-15);
-  border-radius: var(--radius);
-  background: rgba(255,255,255,0.35);
-}
-.price-badge.on-dark{ border-color: var(--paper-on-dark-30); background: rgba(255,255,255,0.03); }
-.price-tag-label{
-  font-family: var(--font-mono);
-  font-size:11px;
-  letter-spacing:0.14em;
-  text-transform:uppercase;
-  color: var(--petrol);
-  font-weight:600;
-}
-.on-dark .price-tag-label{ color: var(--gold); }
-.price-old{
-  font-family: var(--font-mono);
-  font-size:16px;
-  color: var(--ink-50);
-  text-decoration: line-through;
-  text-decoration-color: var(--ink-50);
-}
-.on-dark .price-old{ color: var(--paper-on-dark-60); text-decoration-color: var(--paper-on-dark-60); }
-.price-new{
-  font-family: var(--font-mono);
-  font-weight:700;
-  font-size:38px;
-  color: var(--ink);
-  line-height:1;
-}
-.on-dark .price-new{ color: var(--bg-paper); }
-.price-micro{
-  font-size:12.5px;
-  color: var(--ink-50);
-}
-.on-dark .price-micro{ color: var(--paper-on-dark-60); }
-
-.site-header{
-  position:sticky; top:0; z-index:40;
-  background: var(--ink);
-  border-bottom: 1px solid rgba(255,255,255,0.06);
-}
-.site-header .wrap{
-  display:flex; align-items:center; justify-content:space-between;
-  height:64px;
-}
-.logo{
-  font-family: var(--font-display);
-  font-size:20px;
-  font-weight:600;
-  color: var(--bg-paper);
-  letter-spacing:0.01em;
-}
-.logo span{ color: var(--gold); }
-.header-price{
-  font-family: var(--font-mono);
-  font-size:13px;
-  color: var(--paper-on-dark-60);
-}
-.header-price b{ color: var(--gold); font-weight:700; }
-
-.hero{
-  background: var(--ink);
-  color: var(--bg-paper);
-  padding: 56px 0 64px;
-  position:relative;
-  overflow:hidden;
-}
-.hero-top{ text-align:center; max-width:760px; margin:0 auto; }
-.hero-badge{
-  display:inline-flex; align-items:center; gap:8px;
-  border:1px solid rgba(242,167,27,0.4); background:rgba(242,167,27,0.1);
-  color:var(--gold); font-family:var(--font-mono); font-size:11px; font-weight:700;
-  letter-spacing:0.14em; text-transform:uppercase; padding:8px 18px; border-radius:999px;
-}
-.hero-demo-row{ margin-top:48px; }
-.hero-demo-image{ display:block; width:100%; height:auto; max-width:960px; margin:0 auto; }
-.feature-preview-image{ display:block; width:100%; height:auto; max-width:1000px; margin:0 auto; }
-.hero-checks-wrap{ margin-top:40px; }
-.hero-cta-wrap{ margin-top:44px; display:flex; flex-direction:column; align-items:center; gap:16px; text-align:center; }
-.hero-eyebrow{ color: var(--gold); margin-bottom:18px; }
-.hero h1{
-  margin-top:22px;
-  text-align:center;
-  font-family: var(--font-display);
-  font-weight:600;
-  font-size: clamp(30px, 6vw, 48px);
-  line-height:1.1;
-  letter-spacing:-0.01em;
-}
-.hero h1 em{ font-style:normal; color: var(--gold); }
-.hero-sub{
-  margin-top:22px;
-  font-size:19px;
-  font-weight:700;
-  line-height:1.5;
-  color: var(--bg-paper);
-  max-width:620px;
-  margin-left:auto; margin-right:auto;
-}
-.hero-lede{
-  margin-top:14px;
-  font-size:15px;
-  line-height:1.6;
-  color: var(--paper-on-dark);
-  max-width:660px;
-  margin-left:auto; margin-right:auto;
-}
-.hero-cta-block{ display:flex; flex-direction:column; gap:16px; align-items:center;}
-.hero-cta-block .btn{ font-size:16px; padding:19px 28px; }
-.hero-guarantee-line{ font-size:12.5px; color:var(--paper-on-dark-60); }
-
-.hero-checks{ list-style:none; display:grid; grid-template-columns:1fr; gap:12px; max-width:820px; margin:0 auto; }
-@media(min-width:700px){ .hero-checks{ grid-template-columns:repeat(3,1fr); gap:14px 24px; } }
-.hero-checks li{ display:flex; align-items:flex-start; gap:9px; font-size:13.5px; line-height:1.35; color:var(--paper-on-dark); }
-.hero-checks li::before{
-  content:'✓'; color:var(--ink); background:var(--gold);
-  font-family:var(--font-mono); font-weight:700; font-size:10px;
-  flex-shrink:0; width:18px; height:18px; border-radius:50%; margin-top:1px;
-  display:inline-flex; align-items:center; justify-content:center;
-}
-
-.teaser-card{ max-width:460px; margin:0 auto; background:#fff; border:1px solid var(--ink-15); padding:40px 32px; text-align:center; box-shadow:0 24px 50px -24px rgba(27,23,18,0.28); }
-.teaser-card .price-old{ display:block; }
-.teaser-card .eyebrow{ display:block; margin-top:8px; color:var(--petrol); }
-.teaser-card .price-new{ display:block; margin-top:8px; font-size:52px; }
-.teaser-card .price-micro{ margin-top:6px; }
-.teaser-card .btn{ margin-top:26px; width:100%; }
-.teaser-trust{ margin-top:18px; font-size:12px; color:var(--ink-50); }
-
-.problem-card{ margin-top:48px; background:rgba(255,255,255,0.5); border:1px solid var(--ink-15); padding:36px 28px; }
-.problem-card .h2{ text-align:center; }
-.problem-list{ list-style:none; margin:28px auto 0; display:grid; grid-template-columns:1fr; gap:10px; max-width:680px; }
-@media(min-width:640px){ .problem-list{ grid-template-columns:1fr 1fr; } }
-.problem-list li{ display:flex; align-items:flex-start; gap:10px; font-size:14px; line-height:1.4; background:rgba(179,65,47,0.06); border-left:2px solid #b3412f; padding:10px 12px; }
-.problem-list li::before{ content:'✕'; color:#b3412f; font-family:var(--font-mono); font-weight:700; flex-shrink:0; }
-
-.chip-grid{ display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:40px; }
-@media(min-width:640px){ .chip-grid{ grid-template-columns:repeat(4,1fr); } }
-.chip{ background:rgba(255,255,255,0.6); border:1px solid var(--ink-15); padding:16px 14px; font-size:13px; font-weight:600; text-align:center; }
-
-.premium-grid{ display:grid; grid-template-columns:1fr; gap:16px; margin-top:44px; }
-@media(min-width:700px){ .premium-grid{ grid-template-columns:1fr 1fr; } }
-@media(min-width:1000px){ .premium-grid{ grid-template-columns:repeat(3,1fr); } }
-.premium-card{ background:rgba(255,255,255,0.04); border:1px solid var(--paper-on-dark-30); padding:24px 22px; }
-.premium-card.premium-bonus{ background:rgba(242,167,27,0.08); border-color:rgba(242,167,27,0.35); }
-.premium-tag{ font-family:var(--font-mono); font-size:10px; letter-spacing:0.1em; text-transform:uppercase; color:var(--gold); font-weight:700; }
-.premium-title{ font-family:var(--font-display); font-weight:600; font-size:17px; margin-top:10px; color:var(--bg-paper); }
-.premium-desc{ margin-top:8px; font-size:13.5px; line-height:1.5; color:var(--paper-on-dark); }
-
-.negative-list{ list-style:none; max-width:420px; margin:28px auto 0; display:flex; flex-direction:column; gap:10px; }
-.negative-list li{ display:flex; align-items:center; gap:10px; font-size:14.5px; background:rgba(255,255,255,0.6); border:1px solid var(--ink-15); padding:10px 14px; }
-.negative-list li::before{ content:'✕'; color:#b3412f; font-family:var(--font-mono); font-weight:700; }
-
-section{ padding: 64px 0; }
-@media(min-width:900px){ section{ padding:96px 0; } }
-.section-dark{ background: var(--ink); color: var(--bg-paper); }
-.section-paper2{ background: var(--bg-paper-2); }
-.section-gold{ background: var(--gold); color: var(--ink); }
-
-.h2{
-  font-family:var(--font-display);
-  font-weight:600;
-  font-size: clamp(26px, 4.6vw, 40px);
-  line-height:1.12;
-  letter-spacing:-0.01em;
-}
-.h2-lead{
-  font-family:var(--font-display);
-  font-style:italic;
-  font-weight:500;
-  font-size: clamp(22px, 4vw, 32px);
-  color: var(--petrol);
-  margin-top:6px;
-}
-.section-dark .h2-lead{ color: var(--gold); }
-.lede{ font-size:16.5px; line-height:1.6; color:var(--ink-70); max-width:560px; margin-top:16px;}
-.section-dark .lede{ color: var(--paper-on-dark); }
-
-.pain-grid{ display:grid; grid-template-columns:1fr; gap:36px; margin-top:36px; align-items:start; }
-@media(min-width:900px){ .pain-grid{ grid-template-columns:1fr 1fr; gap:64px; } }
-.receipt{
-  background:#fff;
-  border:1px solid var(--ink-15);
-  box-shadow: 0 24px 50px -24px rgba(27,23,18,0.22);
-  padding:28px 26px;
-  position:relative;
-}
-.receipt-head{ text-align:center; font-family:var(--font-mono); font-size:12px; letter-spacing:0.14em; text-transform:uppercase; color:var(--ink-50); padding-bottom:14px; border-bottom:1px dashed var(--ink-15); }
-.receipt-row{
-  display:flex; justify-content:space-between; align-items:baseline;
-  padding:10px 0; font-size:14.5px;
-  border-bottom:1px dotted var(--ink-15);
-  opacity:0; transform: translateX(-8px);
-  transition: opacity .5s ease, transform .5s ease;
-}
-.receipt-row.in-view{ opacity:1; transform:none; }
-.receipt-row span:last-child{ font-family:var(--font-mono); font-weight:600; }
-.receipt-total{
-  display:flex; justify-content:space-between; margin-top:14px; padding-top:14px;
-  border-top:2px solid var(--ink); font-weight:700; font-size:17px;
-}
-.receipt-total span:last-child{ font-family:var(--font-mono); }
-.pain-copy .h2{ margin-bottom:0; }
-.pain-note{ margin-top:26px; font-size:15.5px; line-height:1.6; }
-.pain-note strong{ font-family:var(--font-display); font-style:italic; font-weight:500; }
-.pain-tag{ margin-top:18px; display:inline-block; font-family:var(--font-mono); font-size:12.5px; color:var(--petrol); border:1px solid var(--petrol); padding:6px 12px; border-radius:20px; }
-
-.break-block{ text-align:center; max-width:760px; margin:0 auto; }
-.break-block .h2{ font-size: clamp(30px,7vw,54px); }
-.break-block .h2-lead{ font-size: clamp(24px,5.4vw,40px); margin-top:2px; }
-.break-copy{ margin-top:30px; font-size:16.5px; line-height:1.65; color:var(--paper-on-dark); max-width:520px; margin-left:auto; margin-right:auto; }
-.break-highlight{ margin-top:30px; font-family:var(--font-display); font-style:italic; font-size: clamp(20px,3.6vw,26px); color:var(--gold); }
-
-.steps-head{ text-align:center; max-width:640px; margin:0 auto; }
-.steps-head .lede{ margin-left:auto; margin-right:auto; }
-.steps-rail{ margin-top:52px; position:relative; }
-.steps-rail-line{ position:absolute; top:15px; left:6%; right:6%; height:1px; background: var(--ink-15); display:none; }
-@media(min-width:900px){ .steps-rail-line{ display:block; } }
-.steps-grid{ display:grid; grid-template-columns:1fr; gap:28px; position:relative; z-index:1; }
-@media(min-width:640px){ .steps-grid{ grid-template-columns:1fr 1fr; } }
-@media(min-width:900px){ .steps-grid{ grid-template-columns: repeat(4,1fr); } }
-.step-card{ background:rgba(255,255,255,0.4); border:1px solid var(--ink-15); padding:22px 20px; }
-.step-num{ font-family:var(--font-mono); font-size:12px; color:var(--petrol); font-weight:700; letter-spacing:0.08em; }
-.step-title{ font-family:var(--font-display); font-weight:600; font-size:19px; margin-top:10px; }
-.step-desc{ margin-top:8px; font-size:14px; line-height:1.55; color:var(--ink-70); }
-.flow-line{ margin-top:36px; text-align:center; font-family:var(--font-mono); font-size:12.5px; color:var(--petrol); letter-spacing:0.06em; }
-
-.demo-head{ text-align:center; max-width:640px; margin:0 auto 40px; }
-.demo-stage{ position:relative; max-width:920px; margin:0 auto; }
-.demo-real-image{ display:block; width:100%; height:auto; }
-.demo-under{ margin-top:30px; text-align:center; font-family:var(--font-display); font-style:italic; font-size:19px; }
-.demo-under b{ font-style:normal; color:var(--petrol); }
-
-.timer-wrap{ text-align:center; }
-.timer-num{ font-family:var(--font-mono); font-weight:700; font-size: clamp(64px, 16vw, 130px); line-height:0.9; letter-spacing:-0.02em; }
-.timer-title{ margin-top:10px; max-width:600px; margin-left:auto; margin-right:auto; }
-.timer-list{ list-style:none; margin:36px auto 0; max-width:380px; text-align:left; display:flex; flex-direction:column; gap:10px; }
-.timer-list li{ font-size:15.5px; display:flex; gap:10px; align-items:baseline; }
-.timer-list li::before{ content:'—'; font-family:var(--font-mono); color:var(--ink-70); flex-shrink:0; }
-.timer-final{ margin-top:34px; font-family:var(--font-display); font-weight:600; font-size:clamp(20px,3.6vw,28px); line-height:1.3; }
-.timer-cta{ margin-top:30px; }
-.btn-on-gold{ background:var(--ink); color:var(--bg-paper); }
-.btn-on-gold:hover{ background:#000; box-shadow:0 8px 20px rgba(0,0,0,0.25); }
-
-.deliver-head{ text-align:center; max-width:680px; margin:0 auto 44px; }
-.deliver-grid{ display:grid; grid-template-columns:1fr; gap:18px; }
-@media(min-width:800px){ .deliver-grid{ grid-template-columns: repeat(3,1fr); } }
-.deliver-card{ background:rgba(255,255,255,0.5); border:1px solid var(--ink-15); padding:28px 24px; position:relative; }
-.deliver-card.primary{ border-color:var(--petrol); }
-.deliver-tag{ font-family:var(--font-mono); font-size:10.5px; letter-spacing:0.1em; text-transform:uppercase; color:var(--petrol); font-weight:700; }
-.deliver-title{ font-family:var(--font-display); font-weight:600; font-size:21px; margin-top:12px; }
-.deliver-desc{ margin-top:10px; font-size:14px; line-height:1.55; color:var(--ink-70); }
-.plus-sign{ text-align:center; font-family:var(--font-display); font-size:22px; color:var(--ink-50); display:none; }
-@media(min-width:800px){ .deliver-grid{ align-items:center; } }
-
-.offer-panel{
-  margin-top:56px;
-  background: var(--ink);
-  color: var(--bg-paper);
-  padding:36px 28px;
-  display:flex; flex-direction:column; gap:24px; align-items:center; text-align:center;
-}
-@media(min-width:760px){ .offer-panel{ flex-direction:row; justify-content:space-between; text-align:left; padding:40px 48px; } }
-.offer-panel-price{ display:flex; flex-direction:column; gap:8px; align-items:center; }
-@media(min-width:760px){ .offer-panel-price{ align-items:flex-start; } }
-.save-chip{ font-family:var(--font-mono); font-size:12px; background:var(--petrol); color:#fff; padding:5px 10px; border-radius:20px; display:inline-block; }
-
-.compare-head{ text-align:center; max-width:600px; margin:0 auto 40px; }
-.compare-table{ max-width:760px; margin:0 auto; border:1px solid var(--ink-15); }
-.compare-row{ display:grid; grid-template-columns:1fr 1fr; }
-.compare-row + .compare-row{ border-top:1px solid var(--ink-15); }
-.compare-cell{ padding:16px 18px; font-size:14.5px; line-height:1.4; }
-.compare-cell.no{ color:var(--ink-50); border-right:1px solid var(--ink-15); }
-.compare-cell.no::before{ content:'✕  '; color:var(--ink-50); font-family:var(--font-mono); }
-.compare-cell.yes{ color:var(--ink); font-weight:600; }
-.compare-cell.yes::before{ content:'✓  '; color:var(--petrol); font-family:var(--font-mono); }
-.compare-header{ display:grid; grid-template-columns:1fr 1fr; font-family:var(--font-mono); font-size:12px; letter-spacing:0.1em; text-transform:uppercase; text-align:center; background:var(--bg-paper-2); }
-.compare-header div{ padding:12px; }
-.compare-header div:first-child{ border-right:1px solid var(--ink-15); color:var(--ink-50); }
-.compare-header div:last-child{ color:var(--petrol); font-weight:700; }
-.compare-close{ text-align:center; margin-top:36px; font-family:var(--font-display); font-size: clamp(19px,3.4vw,24px); line-height:1.4; }
-.compare-close b{ color:var(--petrol); font-style:italic; font-weight:500; }
-
-.decision-wrap{ display:flex; justify-content:center; }
-.big-receipt{
-  width:100%; max-width:440px;
-  background:#fff; color:var(--ink);
-  padding:36px 32px;
-  box-shadow: 0 40px 80px -20px rgba(0,0,0,0.5);
-}
-.big-receipt-head{ text-align:center; font-family:var(--font-mono); font-size:12.5px; letter-spacing:0.16em; text-transform:uppercase; color:var(--ink-50); padding-bottom:16px; border-bottom:1px dashed var(--ink-15); }
-.big-receipt .receipt-row{ font-size:14px; }
-.big-receipt .discount-row span:last-child{ color:var(--petrol); }
-.big-receipt .receipt-total{ font-size:26px; }
-.big-receipt-foot{ margin-top:18px; text-align:center; font-family:var(--font-mono); font-size:11.5px; color:var(--ink-50); letter-spacing:0.06em; }
-.decision-copy{ text-align:center; max-width:640px; margin:40px auto 0; }
-.decision-copy p{ font-size:16px; line-height:1.6; color:var(--paper-on-dark); }
-.decision-copy p + p{ margin-top:10px; font-weight:600; color:var(--bg-paper); }
-.decision-cta{ text-align:center; margin-top:32px; }
-.decision-cta .btn{ font-size:17px; padding:20px 34px; }
-.decision-micro{ margin-top:14px; font-size:12.5px; color:var(--paper-on-dark-60); }
-
-.guarantee-wrap{ display:flex; flex-direction:column; align-items:center; text-align:center; gap:22px; max-width:560px; margin:0 auto; }
-.guarantee-seal{
-  width:120px; height:120px; border-radius:50%;
-  border:2px solid var(--petrol);
-  display:flex; align-items:center; justify-content:center; flex-direction:column;
-  font-family:var(--font-mono); font-size:11px; letter-spacing:0.04em; text-transform:uppercase; color:var(--petrol);
-  line-height:1.3; text-align:center;
-}
-.guarantee-seal b{ font-family:var(--font-display); font-size:26px; display:block; font-weight:700; letter-spacing:-0.02em; }
-
-.faq-head{ text-align:center; max-width:520px; margin:0 auto 40px; }
-.accordion{ max-width:720px; margin:0 auto; display:flex; flex-direction:column; gap:10px; }
-.accordion-item{ border:1px solid var(--ink-15); background:rgba(255,255,255,0.6); }
-.accordion-trigger{
-  width:100%; display:flex; justify-content:space-between; align-items:center; gap:16px;
-  padding:18px 18px; text-align:left; font-family:var(--font-display); font-weight:600; font-size:16px;
-}
-.accordion-icon{ font-family:var(--font-mono); font-size:18px; color:var(--petrol); flex-shrink:0; transition:transform .3s ease; }
-.accordion-item.open .accordion-icon{ transform:rotate(45deg); }
-.accordion-panel{ max-height:0; overflow:hidden; transition:max-height .35s ease; }
-.accordion-panel-inner{ padding:0 18px 20px; font-size:14.5px; line-height:1.6; color:var(--ink-70); max-width:600px; }
-
-.final-cta{ text-align:center; }
-.final-cta .h2{ font-size:clamp(26px,5.6vw,42px); max-width:760px; margin:0 auto; }
-.final-pause{ margin:20px 0; font-family:var(--font-mono); font-size:13px; color:var(--paper-on-dark-60); letter-spacing:0.1em; }
-.final-cta .h2-lead{ margin:0 auto; }
-.final-product-line{ margin-top:40px; font-family:var(--font-display); font-size:22px; font-weight:600; }
-.final-product-sub{ margin-top:6px; font-size:14px; color:var(--paper-on-dark-60); }
-.final-price{ margin-top:18px; }
-.final-cta-btn{ margin-top:30px; }
-
-.plans-grid{ display:grid; grid-template-columns:1fr; gap:24px; margin-top:56px; }
-@media(min-width:760px){ .plans-grid{ grid-template-columns:1fr 1fr; align-items:stretch; } }
-.plan-card{ position:relative; background:#fff; border:1px solid var(--ink-15); border-radius:24px; padding:36px 30px 32px; display:flex; flex-direction:column; }
-.plan-card.featured{ background:var(--ink); color:var(--bg-paper); border:2px solid var(--gold); box-shadow:0 30px 60px -22px rgba(0,0,0,0.45); }
-
-.plan-eyebrow{ font-family:var(--font-mono); font-size:11.5px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:var(--ink-50); text-align:center; }
-.plan-card.featured .plan-eyebrow{ color:var(--gold); font-size:13px; }
-.plan-badge{ position:absolute; top:-15px; left:50%; transform:translateX(-50%); background:var(--gold); color:var(--ink); font-family:var(--font-mono); font-size:10.5px; font-weight:700; letter-spacing:0.1em; padding:6px 16px; border-radius:999px; white-space:nowrap; }
-.plan-desc{ margin-top:10px; font-size:14px; line-height:1.5; text-align:center; color:var(--ink-70); }
-.plan-card.featured .plan-desc{ color:var(--paper-on-dark); }
-
-.plan-checks{ list-style:none; margin-top:26px; display:flex; flex-direction:column; gap:12px; }
-.plan-checks li{ display:flex; align-items:flex-start; gap:10px; font-size:14px; line-height:1.4; }
-.plan-check-icon{ flex-shrink:0; width:20px; height:20px; margin-top:1px; border-radius:50%; background:var(--gold); color:var(--ink); display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:700; }
-
-.plan-highlight{ margin-top:24px; background:rgba(255,255,255,0.04); border:1px solid rgba(242,167,27,0.35); border-radius:16px; padding:20px 20px; }
-.plan-highlight-tag{ display:inline-block; background:var(--gold); color:var(--ink); font-family:var(--font-mono); font-size:10px; font-weight:700; letter-spacing:0.1em; padding:4px 12px; border-radius:999px; }
-.plan-highlight-title{ margin-top:10px; font-family:var(--font-display); font-weight:600; font-size:17px; color:var(--gold); }
-.plan-highlight-desc{ margin-top:8px; font-size:13px; line-height:1.45; color:var(--paper-on-dark-60); }
-.plan-sparkle-list{ list-style:none; margin-top:14px; display:flex; flex-direction:column; gap:10px; }
-.plan-sparkle-list li{ display:flex; align-items:flex-start; gap:8px; font-size:13px; line-height:1.45; color:var(--paper-on-dark); }
-.plan-sparkle-list li::before{ content:'✦'; color:var(--gold); flex-shrink:0; }
-.plan-sparkle-list li.featured-item{ font-weight:700; color:var(--gold); }
-
-.plan-price-block{ margin-top:28px; text-align:center; }
-.plan-price-block .price-old{ display:block; }
-.plan-card.featured .plan-price-block .price-old{ color:var(--paper-on-dark-60); text-decoration-color:var(--paper-on-dark-60); }
-.plan-price-label{ display:block; margin-top:4px; font-family:var(--font-mono); font-size:11px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:var(--ink-50); }
-.plan-card.featured .plan-price-label{ color:var(--paper-on-dark-60); }
-.plan-price-block .price-new{ display:block; margin-top:6px; font-size:40px; }
-.plan-card.featured .plan-price-block .price-new{ color:var(--gold); }
-.plan-price-micro{ display:block; margin-top:4px; font-size:12px; color:var(--ink-50); }
-.plan-card.featured .plan-price-micro{ color:var(--paper-on-dark-60); }
-
-.plan-blurb{ margin-top:16px; font-size:13px; line-height:1.4; color:var(--ink-70); font-style:italic; text-align:center; }
-.plan-card.featured .plan-blurb{ color:var(--paper-on-dark); }
-.plan-card{ cursor:pointer; }
-.plan-card .btn{ margin-top:22px; width:100%; border-radius:999px; background:var(--gold); color:var(--ink); }
-.plan-card .btn:hover{ background:var(--gold-dark); }
-.plan-trust{ margin-top:12px; font-size:11.5px; color:var(--ink-50); text-align:center; }
-.plan-card.featured .plan-trust{ color:var(--paper-on-dark-60); }
-
-.sticky-cta{
-  position:fixed; left:0; right:0; bottom:0; z-index:50;
-  background: var(--ink);
-  border-top:1px solid rgba(255,255,255,0.08);
-  padding:12px 16px;
-  display:flex; align-items:center; justify-content:space-between; gap:14px;
-  transform: translateY(110%);
-  transition: transform .35s ease;
-  box-shadow: 0 -10px 30px rgba(0,0,0,0.25);
-}
-.sticky-cta.visible{ transform: translateY(0); }
-.sticky-cta.hide-for-cta{ transform: translateY(110%); }
-.sticky-price{ color:var(--bg-paper); }
-.sticky-price .amt{ font-family:var(--font-mono); font-weight:700; font-size:18px; color:var(--gold); }
-.sticky-price .lbl{ font-size:10.5px; color:var(--paper-on-dark-60); }
-.sticky-cta .btn{ padding:12px 18px; font-size:13.5px; white-space:nowrap; }
-@media(min-width:900px){ .sticky-cta{ display:none; } }
-
-footer{ background:var(--ink); color:var(--paper-on-dark-60); padding:32px 0; text-align:center; font-size:12.5px; }
-footer a{ text-decoration:underline; }
-
-.center{ text-align:center; }
-.mx-auto{ margin-left:auto; margin-right:auto; }
 </style>
 
 <!-- Meta Pixel: PlanoUP | Pixel Principal -->
@@ -569,477 +343,319 @@ fbq('track', 'PageView');
 <body>
 <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1387214533512450&ev=PageView&noscript=1"></noscript>
 
-<header class="site-header">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 20 20"><path d="M5 10.5l3.2 3.2L15 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 20 20"><path d="M4 10h11m-4.5-5L15 10l-4.5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<header class="site-header" id="topo">
   <div class="wrap">
-    <div class="logo">Plano<span>UP</span></div>
-    <div class="header-price">A partir de <b>R$ 24,90</b></div>
+    <a class="logo" href="#topo" aria-label="PlanoUP, voltar ao início">
+      <span class="logo-mark" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M2 12l4-4 3 3 5-6" fill="none" stroke="#B8EE4A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <span>Plano<b>UP</b></span>
+    </a>
+    <a class="header-link" href="#oferta" data-cta>Ver planos</a>
   </div>
 </header>
 
+<main>
+<!-- 01 · Identificação imediata -->
 <section class="hero">
-  <div class="wrap hero-top">
-    <span class="hero-badge reveal">✦ PlanoUP • Vida pessoal e negócio</span>
-    <h1 class="reveal reveal-delay-1">Controle seu dinheiro em <em>25 minutos</em> — na vida pessoal e no seu negócio</h1>
-    <p class="hero-sub reveal reveal-delay-2">Seu dinheiro não some. Você só ainda não viu para onde ele está indo.</p>
-    <p class="hero-lede reveal reveal-delay-2">Com o painel interativo, o ebook e o planner de 30 dias você organiza renda, gastos e metas em um só lugar — seja o seu dinheiro pessoal ou o caixa do seu negócio (MEI, autônomo, prestador de serviço ou pequeno empreendedor).</p>
-  </div>
-
-  <div class="wrap hero-demo-row reveal reveal-delay-2">
-    <picture>
-      <source srcset="images/hero-app-preview.webp" type="image/webp">
-      <img
-        src="images/hero-app-preview.png"
-        alt="Painel PlanoUP no celular: renda e metas, os 3 potes, mapa de gastos e checklist financeiro"
-        class="hero-demo-image"
-        width="1379" height="1141"
-        loading="eager">
-    </picture>
-  </div>
-
-  <div class="wrap hero-checks-wrap reveal reveal-delay-3">
-    <ul class="hero-checks">
-      <li>Pagamento único, sem mensalidade</li>
-      <li>Acesso pelo computador e pelo celular</li>
-      <li>Uso fácil e intuitivo</li>
-      <li>Cálculo automático dos seus 3 potes</li>
-      <li>7 dias de garantia</li>
-      <li>Acesso imediato após a compra</li>
-    </ul>
-  </div>
-
-  <div class="wrap hero-cta-wrap reveal reveal-delay-3">
-    <div class="hero-cta-block">
-      <div class="price-badge on-dark">
-        <span class="price-tag-label">A partir de</span>
-        <span class="price-old">R$ 59,90</span>
-        <span class="price-new">R$ 24,90</span>
-        <span class="price-micro">Pagamento único • Acesso imediato</span>
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">PlanoUP | Organização financeira</span>
+      <h1>Seu salário some e você não sabe <em>para onde?</em></h1>
+      <p class="hero-sub">Descubra para onde seu dinheiro está indo e comece a organizar suas finanças em apenas 25 minutos.</p>
+      <p class="hero-desc">Uma ferramenta simples e visual para organizar seus gastos, identificar desperdícios e planejar melhor o seu dinheiro.</p>
+      <div class="price-line">
+        <span class="from">A partir de</span>
+        <span class="value num">R$ 24,90</span>
+        <span class="note">Pagamento único. Sem mensalidade.</span>
       </div>
-      <a href="#" class="btn btn-gold" data-cta>QUERO ORGANIZAR MEU DINHEIRO →</a>
+      <a href="#oferta" class="btn btn-primary btn-block" data-cta>Quero organizar meu dinheiro <svg width="20" height="20" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <ul class="trust">
+        <li><svg width="18" height="18" aria-hidden="true"><use href="#i-check"/></svg>Acesso imediato</li>
+        <li><svg width="18" height="18" aria-hidden="true"><use href="#i-check"/></svg>Funciona no celular</li>
+        <li><svg width="18" height="18" aria-hidden="true"><use href="#i-check"/></svg>7 dias de garantia</li>
+      </ul>
+    </div>
+    <div class="hero-visual">
+      <div class="phone-crop">
+        <div class="phone">
+          <img src="images/app-celular-360.webp" srcset="images/app-celular-360.webp 360w, images/app-celular-720.webp 720w" sizes="(min-width:768px) 300px, 76vw" width="360" height="813" alt="Tela do painel PlanoUP no celular com renda, os 3 potes e o mapa de gastos" fetchpriority="high">
+        </div>
+      </div>
+      <div class="chip chip-1" aria-hidden="true">Renda do mês<strong class="num">R$ 5.000</strong></div>
+      <div class="chip chip-2" aria-hidden="true">Assinaturas<strong class="num">10% da renda</strong></div>
     </div>
   </div>
 </section>
 
-<section>
-  <div class="wrap">
-    <div class="teaser-card reveal">
-      <span class="price-old">De R$ 59,90</span>
-      <span class="eyebrow">Por apenas</span>
-      <span class="price-new">R$ 24,90</span>
-      <p class="price-micro">Pagamento único, acesso imediato!</p>
-      <a href="#oferta" class="btn btn-gold" data-cta>Quero organizar meu dinheiro!</a>
-      <p class="teaser-trust">Satisfação garantida • Compra segura • Privacidade protegida</p>
+<!-- 02 · Para onde seu dinheiro está indo -->
+<section class="tone">
+  <div class="wrap statement-grid">
+    <div>
+      <div class="section-head">
+        <p class="kicker">Para onde seu dinheiro está indo?</p>
+        <h2>Nenhum gasto parece grande sozinho.</h2>
+        <p class="lead">Um streaming aqui, um delivery ali, uma assinatura que você esqueceu. Separados, parecem pouco. Somados no fim do mês, explicam por que o salário acaba antes do dia 30.</p>
+      </div>
+      <p class="quote">Você não precisa cortar tudo. Precisa saber o que vale a pena manter.</p>
+    </div>
+    <div class="statement reveal" aria-label="Exemplo ilustrativo de extrato">
+      <div class="statement-top"><b>Extrato do mês</b><span class="tag">Exemplo ilustrativo</span></div>
+      <div class="tx"><span class="tx-ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 20 20"><rect x="3" y="5" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 8.5l3 1.5-3 1.5z" fill="currentColor"/></svg></span><div><div class="tx-name">Streaming</div><div class="tx-meta">Débito automático</div></div><span class="tx-val num">− R$ 39,90</span></div>
+      <div class="tx"><span class="tx-ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 20 20"><circle cx="7" cy="14" r="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9.2 14V5l7-1.5v8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="14" cy="12" r="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span><div><div class="tx-name">App de música</div><div class="tx-meta">Débito automático</div></div><span class="tx-val num">− R$ 21,90</span></div>
+      <div class="tx"><span class="tx-ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 20 20"><path d="M3 9h14l-1.5 7h-11z M7 9V6a3 3 0 016 0v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span><div><div class="tx-name">Delivery</div><div class="tx-meta">4 pedidos no mês</div></div><span class="tx-val num">− R$ 82,40</span></div>
+      <div class="tx"><span class="tx-ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 20 20"><path d="M3 10h2m10 0h2M6 7v6m8-6v6M6 10h8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><div><div class="tx-name">Academia</div><div class="tx-meta">Foi 2 vezes este mês</div></div><span class="tx-val num">− R$ 89,90</span></div>
+      <div class="tx"><span class="tx-ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 20 20"><path d="M4 13l1.5-5h9L16 13v3H4z M6 16v1.5M14 16v1.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span><div><div class="tx-name">Transporte por app</div><div class="tx-meta">6 corridas</div></div><span class="tx-val num">− R$ 64,30</span></div>
+      <div class="tx"><span class="tx-ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 20 20"><rect x="4" y="3" width="12" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7 7h6M7 10h6M7 13h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><div><div class="tx-name">Compras pequenas</div><div class="tx-meta">Farmácia, padaria, lanche</div></div><span class="tx-val num">− R$ 76,50</span></div>
+      <div class="statement-sum">
+        <div><span>Total do mês</span><strong class="num">R$ 374,90</strong></div>
+        <div class="year"><span>Em um ano</span><strong class="num">R$ 4.498,80</strong></div>
+      </div>
     </div>
   </div>
 </section>
 
+<!-- 03 · Conheça o PlanoUP -->
 <section>
-  <div class="wrap pain-grid">
-    <div class="pain-copy reveal">
-      <div class="h2">O problema talvez não seja<br>quanto você ganha.</div>
-      <div class="h2-lead underline-draw">É não saber exatamente para onde está indo.</div>
-      <p class="pain-note">Pequenos gastos parecem pequenos quando aparecem separados.<br><strong>Quando você coloca tudo na mesma tela, a história pode mudar.</strong></p>
-      <span class="pain-tag">É exatamente isso que o PlanoUP faz</span>
+  <div class="wrap">
+    <div class="section-head center">
+      <p class="kicker">Conheça o PlanoUP</p>
+      <h2>Seu dinheiro organizado em um só lugar.</h2>
+      <p class="lead">Um painel online que faz as contas por você. Você coloca renda e gastos, e ele mostra o quadro completo do seu mês.</p>
     </div>
-    <div class="receipt reveal reveal-delay-1">
-      <div class="receipt-head">Seu mês — exemplo ilustrativo</div>
-      <div class="receipt-row"><span>Streaming</span><span>R$ 39,90</span></div>
-      <div class="receipt-row"><span>Aplicativos</span><span>R$ 24,90</span></div>
-      <div class="receipt-row"><span>Delivery</span><span>R$ 82,40</span></div>
-      <div class="receipt-row"><span>Academia</span><span>R$ 89,90</span></div>
-      <div class="receipt-row"><span>Assinaturas</span><span>R$ 59,90</span></div>
-      <div class="receipt-row"><span>Outros</span><span>R$ 139,90</span></div>
-      <div class="receipt-total"><span>TOTAL</span><span>R$ 436,90</span></div>
+    <div class="reveal" style="padding:0 2%">
+      <div class="laptop">
+        <img src="images/app-painel-640.webp" srcset="images/app-painel-640.webp 640w, images/app-painel-928.webp 928w" sizes="(min-width:1000px) 928px, 92vw" width="928" height="643" loading="lazy" alt="Painel PlanoUP no computador com resumo do mês, mapa de gastos, evolução da economia e checklist">
+      </div>
+      <div class="laptop-base" aria-hidden="true"></div>
+      <p class="demo-tag">Tela real do painel, com dados de exemplo</p>
+    </div>
+    <div class="features">
+      <div class="feature"><span class="f-ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 3v7l5 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><div><h3>Renda e os 3 potes</h3><p>Seu dinheiro dividido entre Essencial, Estilo de vida e Futuro, com o cálculo pronto.</p></div></div>
+      <div class="feature"><span class="f-ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M4 16V9m4 7V5m4 11v-5m4 5V7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><div><h3>Mapa de gastos</h3><p>Veja quanto cada categoria pesa na sua renda, sem fórmula nenhuma.</p></div></div>
+      <div class="feature"><span class="f-ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M10 3c3 3.5 5 6 5 8.5a5 5 0 01-10 0C5 9 7 6.5 10 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span><div><h3>Caça a vazamentos</h3><p>Encontre assinaturas e gastos recorrentes que merecem uma segunda olhada.</p></div></div>
+      <div class="feature"><span class="f-ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20"><rect x="3.5" y="3.5" width="13" height="13" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7 10l2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><h3>Checklist de 30 dias</h3><p>Transforme o que você descobriu em ações simples para o próximo mês.</p></div></div>
     </div>
   </div>
+</section>
+
+<!-- Demonstração -->
+<section class="tone" id="demo">
   <div class="wrap">
-    <div class="problem-card reveal reveal-delay-2">
-      <div class="h2">Sem controle, o dinheiro escorre sem você perceber.</div>
-      <p class="lede mx-auto" style="text-align:center;">Sem organização, é fácil perder de vista o que entra e o que sai — e acabar decidindo no escuro.</p>
-      <ul class="problem-list">
-        <li>Gastos que passam despercebidos todo mês</li>
-        <li>Assinaturas esquecidas cobrando sem parar</li>
-        <li>Decisões financeiras tomadas no escuro</li>
-        <li>Sensação de estar sempre apertado, mesmo ganhando bem</li>
-        <li>Dinheiro que devia render, mas não rende</li>
-        <li>Dificuldade real de priorizar o que importa</li>
+    <div class="section-head">
+      <p class="kicker">Experimente</p>
+      <h2>Veja como o painel enxerga o seu mês.</h2>
+      <p class="lead">Mexa nos valores e acompanhe a divisão do dinheiro em tempo real. É uma amostra do que o PlanoUP faz com os seus números de verdade.</p>
+    </div>
+    <div class="demo">
+      <div class="demo-card">
+        <span class="demo-badge">Demonstração com valores ilustrativos</span>
+        <div class="field"><div class="field-top"><label for="d-renda">Renda mensal</label><output id="o-renda" for="d-renda" class="num"></output></div><input type="range" id="d-renda" min="1500" max="15000" step="100" value="4000" style="--c:#0E6B43"></div>
+        <div class="field"><div class="field-top"><label for="d-ess">Essenciais <small class="muted">(moradia, contas, mercado)</small></label><output id="o-ess" for="d-ess" class="num"></output></div><input type="range" id="d-ess" min="0" max="10000" step="50" value="2300" style="--c:#0A5434"></div>
+        <div class="field"><div class="field-top"><label for="d-est">Estilo de vida <small class="muted">(lazer, delivery)</small></label><output id="o-est" for="d-est" class="num"></output></div><input type="range" id="d-est" min="0" max="6000" step="50" value="900" style="--c:#B7791F"></div>
+        <div class="field"><div class="field-top"><label for="d-ass">Assinaturas</label><output id="o-ass" for="d-ass" class="num"></output></div><input type="range" id="d-ass" min="0" max="1500" step="10" value="180" style="--c:#B42318"></div>
+      </div>
+      <div class="demo-card" aria-live="polite">
+        <div style="font-weight:650;font-size:15px">Para onde vai a sua renda</div>
+        <div class="bar" role="img" aria-label="Distribuição da renda">
+          <span id="b-ess" style="background:#0A5434"></span><span id="b-est" style="background:#E0A43A"></span><span id="b-ass" style="background:#D9534A"></span><span id="b-sob" style="background:#B8EE4A"></span>
+        </div>
+        <ul class="legend">
+          <li><i style="background:#0A5434"></i>Essenciais <b id="p-ess" class="num"></b></li>
+          <li><i style="background:#E0A43A"></i>Estilo de vida <b id="p-est" class="num"></b></li>
+          <li><i style="background:#D9534A"></i>Assinaturas <b id="p-ass" class="num"></b></li>
+          <li><i style="background:#B8EE4A"></i>Sobra <b id="p-sob" class="num"></b></li>
+        </ul>
+        <div class="leftover" id="leftover"><span>Sobra no fim do mês</span><strong id="o-sobra" class="num"></strong></div>
+        <div class="pots">
+          <div class="pot"><div class="pot-top">Essencial <small>meta 55% da renda</small></div><div class="pot-line">Ideal <b id="t-ess" class="num"></b> · você usa <b id="u-ess" class="num"></b> <span id="s-ess"></span></div></div>
+          <div class="pot"><div class="pot-top">Estilo de vida <small>meta 25%</small></div><div class="pot-line">Ideal <b id="t-est" class="num"></b> · você usa <b id="u-est" class="num"></b> <span id="s-est"></span></div></div>
+          <div class="pot"><div class="pot-top">Futuro <small>meta 20%</small></div><div class="pot-line">Ideal <b id="t-fut" class="num"></b> · sobra hoje <b id="u-fut" class="num"></b> <span id="s-fut"></span></div></div>
+        </div>
+        <p class="demo-note">Nada do que você mexe aqui é salvo ou enviado. No painel completo você registra seus gastos reais, revisa as assinaturas e monta o plano do mês.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 · Como funciona -->
+<section>
+  <div class="wrap">
+    <div class="section-head center">
+      <p class="kicker">Como funciona</p>
+      <h2>Três passos. Cerca de 25 minutos.</h2>
+    </div>
+    <ol class="steps">
+      <li class="step reveal"><div><h3>Informe sua renda e seus gastos</h3><p>Coloque quanto entra e para onde sai. O painel organiza tudo por categoria.</p></div></li>
+      <li class="step reveal"><div><h3>Veja para onde o dinheiro está indo</h3><p>O mapa de gastos e a caça a vazamentos mostram o que pesa e o que dá para rever.</p></div></li>
+      <li class="step reveal"><div><h3>Organize prioridades e monte seu plano</h3><p>Divida a renda nos 3 potes e siga o checklist dos próximos 30 dias.</p></div></li>
+    </ol>
+    <p class="no-need"><b>Não precisa entender de finanças nem dominar Excel.</b> Os cálculos são automáticos e o painel funciona no celular e no computador. Os 25 minutos são o tempo aproximado da organização inicial e podem variar conforme a quantidade de gastos que você cadastrar.</p>
+  </div>
+</section>
+
+<!-- 05 · O que você recebe -->
+<section class="tone">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">O que você recebe</p>
+      <h2>Ferramenta, método e plano de ação.</h2>
+    </div>
+    <div class="items">
+      <div class="item main reveal">
+        <div class="cover cover-app"><img src="images/app-celular-360.webp" width="360" height="813" loading="lazy" alt=""></div>
+        <div><div class="item-tag">Produto principal</div><h3>Painel interativo</h3><p>Ferramenta online com cálculos automáticos para renda, gastos, assinaturas e os 3 potes.</p></div>
+      </div>
+      <div class="item reveal">
+        <div class="cover cover-ebook" aria-hidden="true"><span>EBOOK</span>Controle seu dinheiro em 25 minutos</div>
+        <div><div class="item-tag">Método</div><h3>Ebook</h3><p>Entenda a lógica por trás do painel e continue aplicando a organização depois.</p></div>
+      </div>
+      <div class="item reveal">
+        <div class="cover cover-planner" aria-hidden="true"><span>30</span>dias de plano de ação</div>
+        <div><div class="item-tag">Ação</div><h3>Planner de 30 dias</h3><p>Um roteiro prático para transformar o diagnóstico em rotina.</p></div>
+      </div>
+    </div>
+
+    <div class="extra reveal">
+      <div class="extra-body">
+        <p class="kicker" style="color:var(--lime)">Só no Controle Total</p>
+        <h3>Ferramentas para ir além do diagnóstico.</h3>
+        <p>O Básico mostra para onde seu dinheiro está indo. O Controle Total ajuda você a decidir o que fazer com ele.</p>
+        <ul>
+          <li><svg width="18" height="18" aria-hidden="true"><use href="#i-check"/></svg><span><b>Decisão de Compra Inteligente:</b> veja se uma compra cabe no orçamento antes de comprar</span></li>
+          <li><svg width="18" height="18" aria-hidden="true"><use href="#i-check"/></svg><span>Kit "Conte até os Centavos": ebook de 15 páginas, planner de 30 dias e guia de início rápido</span></li>
+          <li><svg width="18" height="18" aria-hidden="true"><use href="#i-check"/></svg><span>3 planilhas de metas de economia: básico, intermediário e avançado</span></li>
+          <li><svg width="18" height="18" aria-hidden="true"><use href="#i-check"/></svg><span>Planilha "Sai do Vermelho" para organizar a quitação de dívidas</span></li>
+          <li><svg width="18" height="18" aria-hidden="true"><use href="#i-check"/></svg><span>Guia de Assinaturas para identificar e cancelar gastos esquecidos</span></li>
+          <li><svg width="18" height="18" aria-hidden="true"><use href="#i-check"/></svg><span>Guia e simulador de juros compostos</span></li>
+          <li><svg width="18" height="18" aria-hidden="true"><use href="#i-check"/></svg><span>Prioridade no suporte</span></li>
+        </ul>
+      </div>
+      <figure class="extra-img" style="margin:0">
+        <img src="images/app-decisao-640.webp" srcset="images/app-decisao-640.webp 640w, images/app-decisao-912.webp 912w" sizes="(min-width:768px) 560px, 90vw" width="912" height="614" loading="lazy" alt="Tela Vale a pena comprar isso agora, com a análise do impacto de uma compra no orçamento">
+        <figcaption>Tela da Decisão de Compra Inteligente, com dados de exemplo</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- 06 · Planos -->
+<section id="oferta">
+  <div class="wrap">
+    <div class="section-head center">
+      <p class="kicker">Escolha seu plano</p>
+      <h2>Pagamento único. Acesso imediato.</h2>
+      <p class="lead">Sem mensalidade. Você paga uma vez e usa quando quiser.</p>
+    </div>
+    <div class="plans-grid">
+      <div class="plan-card">
+        <div class="plan-name">Básico</div>
+        <p class="plan-for">Para enxergar com clareza para onde vai o seu dinheiro.</p>
+        <div class="plan-price"><span class="old num">R$ 59,90</span><span class="now num">R$ 24,90</span></div>
+        <div class="plan-once">Pagamento único</div>
+        <ul class="checks">
+          <li><svg width="18" height="18" aria-hidden="true"><use href="#i-check"/></svg>Painel interativo com acesso completo</li>
+          <li><svg width="18" height="18" aria-hidden="true"><use href="#i-check"/></svg>Ebook "Controle Seu Dinheiro em 25 Minutos"</li>
+          <li><svg width="18" height="18" aria-hidden="true"><use href="#i-check"/></svg>Planner de 30 dias</li>
+        </ul>
+        <a href="https://pay.kirvano.com/f2a9d7fc-20d1-493a-8999-e5e35d0e9408" class="btn btn-outline" data-cta-plan="basico">Quero o Básico</a>
+        <p class="plan-trust">Pagamento único, acesso imediato</p>
+      </div>
+
+      <div class="plan-card featured">
+        <span class="plan-badge">Melhor custo-benefício</span>
+        <div class="plan-name">Controle Total</div>
+        <p class="plan-for">Para entender o mês e decidir melhor o que fazer com o dinheiro.</p>
+        <div class="plan-price"><span class="old num">R$ 89,90</span><span class="now num">R$ 37,00</span></div>
+        <div class="plan-once">Pagamento único</div>
+        <span class="plan-diff">Só R$ 12,10 a mais que o Básico</span>
+        <ul class="checks">
+          <li><svg width="18" height="18" aria-hidden="true"><use href="#i-check"/></svg><span><b>Tudo do Básico</b>: painel, ebook e planner de 30 dias</span></li>
+        </ul>
+        <p class="plan-sep">E mais</p>
+        <ul class="checks">
+          <li class="plus"><svg width="18" height="18" aria-hidden="true"><use href="#i-check"/></svg>Decisão de Compra Inteligente</li>
+          <li class="plus"><svg width="18" height="18" aria-hidden="true"><use href="#i-check"/></svg>Kit "Conte até os Centavos"</li>
+          <li class="plus"><svg width="18" height="18" aria-hidden="true"><use href="#i-check"/></svg>3 planilhas de metas de economia</li>
+          <li class="plus"><svg width="18" height="18" aria-hidden="true"><use href="#i-check"/></svg>Planilha "Sai do Vermelho"</li>
+          <li class="plus"><svg width="18" height="18" aria-hidden="true"><use href="#i-check"/></svg>Guia de Assinaturas</li>
+          <li class="plus"><svg width="18" height="18" aria-hidden="true"><use href="#i-check"/></svg>Guia e simulador de juros compostos</li>
+          <li class="plus"><svg width="18" height="18" aria-hidden="true"><use href="#i-check"/></svg>Prioridade no suporte</li>
+        </ul>
+        <details class="more">
+          <summary>Ver detalhes dos extras</summary>
+          <p><b>Decisão de Compra Inteligente:</b> antes de comprar, veja o impacto da compra no seu mês e nas suas metas.</p>
+          <p><b>Kit "Conte até os Centavos":</b> ebook de 15 páginas, planner de 30 dias e guia de início rápido.</p>
+          <p><b>Planilhas de metas:</b> níveis básico, intermediário e avançado para guardar dinheiro no seu ritmo.</p>
+          <p><b>Sai do Vermelho:</b> um plano estruturado para organizar e quitar dívidas.</p>
+          <p><b>Guia de Assinaturas:</b> como identificar e cancelar gastos recorrentes esquecidos.</p>
+          <p><b>Juros compostos:</b> guia e simulador para ver como pequenas economias mensais crescem com o tempo.</p>
+        </details>
+        <a href="https://pay.kirvano.com/c415b5f7-f676-48de-b1c9-2f25defad2c5" class="btn btn-primary" data-cta-plan="premium">Quero o Controle Total</a>
+        <p class="plan-trust">Pagamento único, acesso imediato</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 07 · Segurança e garantia -->
+<section class="dark" id="guarantee-section">
+  <div class="wrap guarantee">
+    <div class="seal" aria-hidden="true"><div><b>7</b><small>DIAS DE GARANTIA</small></div></div>
+    <div>
+      <h2>Teste com calma. A garantia é sua.</h2>
+      <p class="lead">Entre no painel, faça seu diagnóstico e conheça o método. Se dentro de 7 dias você decidir que não é para você, é só pedir o reembolso dentro das condições da garantia.</p>
+      <ul class="g-list">
+        <li><svg width="18" height="18" aria-hidden="true"><use href="#i-check"/></svg><span><b>Pagamento único</b>Sem mensalidade e sem cobrança recorrente.</span></li>
+        <li><svg width="18" height="18" aria-hidden="true"><use href="#i-check"/></svg><span><b>Acesso imediato</b>Os dados de acesso chegam assim que o pagamento é aprovado.</span></li>
+        <li><svg width="18" height="18" aria-hidden="true"><use href="#i-check"/></svg><span><b>Compra pela Kirvano</b>Pagamento processado em ambiente seguro, com cartão ou Pix.</span></li>
       </ul>
     </div>
   </div>
 </section>
 
-<section class="section-dark">
-  <div class="wrap break-block">
-    <div class="h2 reveal">VOCÊ NÃO PRECISA<br>PARAR DE VIVER.</div>
-    <div class="h2-lead reveal reveal-delay-1">PRECISA ENXERGAR.</div>
-    <p class="break-copy reveal reveal-delay-2">O objetivo não é fazer você se sentir culpado por pedir um delivery ou assinar um streaming. É permitir que você decida conscientemente onde seu dinheiro deve ficar.</p>
-    <p class="break-highlight reveal reveal-delay-2">Controle não é cortar tudo.<br>É escolher.</p>
-  </div>
-</section>
-
+<!-- 08 · Perguntas frequentes -->
 <section>
   <div class="wrap">
-    <div class="steps-head reveal">
-      <div class="eyebrow" style="color:var(--petrol)">DENTRO DO PAINEL</div>
-      <div class="h2" style="margin-top:10px;">Tudo o que você precisa pra ver seu dinheiro com clareza.</div>
-    </div>
-    <div class="chip-grid">
-      <div class="chip reveal">Renda e os 3 potes</div>
-      <div class="chip reveal reveal-delay-1">Mapa de gastos por categoria</div>
-      <div class="chip reveal reveal-delay-2">Caça a vazamentos (assinaturas)</div>
-      <div class="chip reveal reveal-delay-3">Checklist de 30 dias</div>
-      <div class="chip reveal">Cálculo automático</div>
-      <div class="chip reveal reveal-delay-1">Acesso pelo computador e celular</div>
-      <div class="chip reveal reveal-delay-2">Visão clara do que sobra no mês</div>
-      <div class="chip reveal reveal-delay-3">Atualize sempre que quiser</div>
+    <div class="section-head center"><h2>Perguntas frequentes</h2></div>
+    <div class="faq">
+      <details><summary>Isso é uma planilha?</summary><p>Não. É uma ferramenta online com cálculos automáticos. Você preenche e o painel organiza.</p></details>
+      <details><summary>Preciso entender de finanças?</summary><p>Não. O PlanoUP foi pensado para quem quer uma forma simples e visual de enxergar o próprio dinheiro.</p></details>
+      <details><summary>Quanto tempo leva?</summary><p>A organização inicial leva cerca de 25 minutos. O tempo pode variar conforme a quantidade de gastos que você cadastrar.</p></details>
+      <details><summary>Funciona no celular?</summary><p>Sim. O painel funciona no celular, no tablet e no computador.</p></details>
+      <details><summary>Tem mensalidade?</summary><p>Não. O Básico (R$ 24,90) e o Controle Total (R$ 37,00) são pagamento único.</p></details>
+      <details><summary>Qual a diferença entre os planos?</summary><p>O Básico inclui o painel interativo, o ebook e o planner de 30 dias. O Controle Total tem tudo isso e mais a Decisão de Compra Inteligente, o Kit "Conte até os Centavos", as planilhas de metas, a planilha Sai do Vermelho, o Guia de Assinaturas, o guia de juros compostos e prioridade no suporte.</p></details>
+      <details><summary>Quais as formas de pagamento?</summary><p>Cartão de crédito e Pix nos dois planos. No Básico também é possível pagar com boleto ou PicPay. O pagamento é processado pela Kirvano.</p></details>
+      <details><summary>Serve para MEI ou autônomo?</summary><p>Sim. O método dos 3 potes também ajuda a organizar o caixa de um pequeno negócio ou de quem trabalha por conta própria.</p></details>
+      <details><summary>E se eu não gostar?</summary><p>Você tem 7 dias de garantia. Dentro desse prazo, é só solicitar o reembolso conforme as condições da garantia.</p></details>
     </div>
   </div>
 </section>
 
-<section class="section-paper2">
+<!-- 09 · Encerramento -->
+<section class="dark final final-cta">
   <div class="wrap">
-    <div class="steps-head reveal">
-      <div class="eyebrow" style="color:var(--petrol)">CHEGA DE TEORIA</div>
-      <div class="h2" style="margin-top:10px;">Abra. Preencha. Entenda.</div>
-      <p class="lede">Uma ferramenta visual criada para transformar seus números em decisões.</p>
-    </div>
-    <div class="steps-rail">
-      <div class="steps-rail-line"></div>
-      <div class="steps-grid">
-        <div class="step-card reveal"><div class="step-num">01 — PAINEL</div><div class="step-title">Organize</div><p class="step-desc">Informe sua renda e organize seu dinheiro entre Essencial, Estilo de Vida e Futuro.</p></div>
-        <div class="step-card reveal reveal-delay-1"><div class="step-num">02 — GASTOS</div><div class="step-title">Preencha</div><p class="step-desc">Coloque seus gastos na tela e veja o peso de cada categoria.</p></div>
-        <div class="step-card reveal reveal-delay-2"><div class="step-num">03 — VAZAMENTOS</div><div class="step-title">Identifique</div><p class="step-desc">Encontre assinaturas e despesas recorrentes que merecem uma segunda olhada.</p></div>
-        <div class="step-card reveal reveal-delay-3"><div class="step-num">04 — CHECKLIST</div><div class="step-title">Aja</div><p class="step-desc">Transforme o diagnóstico em ações práticas para os próximos 30 dias.</p></div>
-      </div>
-    </div>
-    <div class="flow-line reveal">RENDA → GASTOS → VAZAMENTOS → PLANO</div>
+    <h2>Daqui a 25 minutos, você pode continuar sem saber para onde foi o seu dinheiro. Ou pode descobrir.</h2>
+    <p class="lead">Organizar suas finanças não precisa ser complicado. Comece hoje, sem planilhas complicadas.</p>
+    <a href="#oferta" class="btn btn-primary" data-cta style="background:var(--lime);color:var(--green-900)">Quero organizar meu dinheiro <svg width="20" height="20" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    <p class="final-price">A partir de R$ 24,90 · pagamento único · 7 dias de garantia</p>
   </div>
 </section>
-
-<section>
-  <div class="wrap">
-    <div class="demo-head reveal">
-      <div class="h2">Não estamos vendendo uma planilha.</div>
-      <div class="h2-lead underline-draw">ISTO É O QUE VOCÊ VAI USAR.</div>
-    </div>
-    <div class="demo-stage reveal reveal-delay-1">
-      <picture>
-        <source srcset="images/painel-real-preview.webp" type="image/webp">
-        <img
-          src="images/painel-real-preview.png"
-          alt="Painel PlanoUP: resumo do mês, mapa de gastos, evolução da economia e checklist financeiro"
-          class="demo-real-image"
-          width="1596" height="985"
-          loading="lazy">
-      </picture>
-    </div>
-    <p class="demo-under reveal">Você coloca seus números. <b>O PlanoUP organiza a visão.</b></p>
-  </div>
-</section>
-
-<section class="section-gold">
-  <div class="wrap timer-wrap">
-    <div class="timer-num reveal">25:00</div>
-    <div class="h2 timer-title reveal reveal-delay-1">Quanto vale finalmente entender o seu próprio dinheiro?</div>
-    <ul class="timer-list reveal reveal-delay-2">
-      <li>Separe cerca de 25 minutos.</li>
-      <li>Coloque sua renda.</li>
-      <li>Adicione seus gastos.</li>
-      <li>Revise suas assinaturas.</li>
-      <li>Organize seus 3 potes.</li>
-      <li>Saia com um plano.</li>
-    </ul>
-    <p class="timer-final reveal reveal-delay-2">Talvez você tenha adiado isso por meses.<br>Você pode começar hoje.</p>
-    <div class="timer-cta reveal">
-      <a href="#" class="btn btn-on-gold" data-cta>COMEÇAR MEUS 25 MINUTOS →</a>
-    </div>
-  </div>
-</section>
-
-<section class="section-dark">
-  <div class="wrap">
-    <picture>
-      <source srcset="images/decisao-compra-preview.webp" type="image/webp">
-      <img
-        src="images/decisao-compra-preview.png"
-        alt="Tela Vale a pena comprar isso agora, exclusiva do Controle Total: análise do impacto da compra no orçamento e nas metas"
-        class="feature-preview-image reveal"
-        width="1536" height="1024"
-        loading="lazy">
-    </picture>
-  </div>
-</section>
-
-<section class="section-dark">
-  <div class="wrap">
-    <div class="deliver-head reveal" style="max-width:720px;">
-      <div class="eyebrow" style="color:var(--gold)">PARA QUEM QUER IR MAIS FUNDO</div>
-      <div class="h2" style="margin-top:10px;">Controle <span style="color:var(--gold)">TOTAL</span> da sua vida financeira.</div>
-      <p class="lede mx-auto">Além do painel, ebook e planner, o plano Controle Total inclui um kit completo pra sair do "eu acho" e ir direto pra "eu sei exatamente quanto tenho".</p>
-    </div>
-    <div class="premium-grid">
-      <div class="premium-card premium-bonus reveal">
-        <span class="premium-tag">Novo recurso</span>
-        <div class="premium-title">🛒 Decisão de Compra Inteligente</div>
-        <p class="premium-desc">Antes de comprar, descubra se aquilo realmente cabe na sua vida financeira e veja o impacto nas suas metas.</p>
-      </div>
-      <div class="premium-card reveal">
-        <span class="premium-tag">Incluso no Controle Total</span>
-        <div class="premium-title">Kit "Conte até os Centavos"</div>
-        <p class="premium-desc">Ebook de 15 páginas + planner de 30 dias + guia de início rápido, pra registrar cada centavo sem esforço.</p>
-      </div>
-      <div class="premium-card reveal reveal-delay-1">
-        <span class="premium-tag">Incluso no Controle Total</span>
-        <div class="premium-title">3 Planilhas de Metas de Economia</div>
-        <p class="premium-desc">Níveis Básico, Intermediário e Avançado — pra guardar dinheiro no seu ritmo e ver o progresso.</p>
-      </div>
-      <div class="premium-card reveal reveal-delay-2">
-        <span class="premium-tag">Incluso no Controle Total</span>
-        <div class="premium-title">Planilha "Sai do Vermelho"</div>
-        <p class="premium-desc">Um plano estruturado para organizar e quitar dívidas sem perder o fôlego.</p>
-      </div>
-      <div class="premium-card reveal">
-        <span class="premium-tag">Incluso no Controle Total</span>
-        <div class="premium-title">Guia de Assinaturas</div>
-        <p class="premium-desc">Como identificar e cancelar gastos recorrentes esquecidos que corroem seu orçamento.</p>
-      </div>
-      <div class="premium-card reveal reveal-delay-1">
-        <span class="premium-tag">Incluso no Controle Total</span>
-        <div class="premium-title">Guia + Simulador de Juros Compostos</div>
-        <p class="premium-desc">Entenda como pequenas economias mensais crescem com o tempo — e comece a fazer o dinheiro trabalhar por você.</p>
-      </div>
-      <div class="premium-card premium-bonus reveal reveal-delay-2">
-        <span class="premium-tag">Bônus</span>
-        <div class="premium-title">Prioridade no suporte</div>
-        <p class="premium-desc">Ficou com dúvida sobre o painel ou os materiais? Conte com nosso canal de suporte.</p>
-      </div>
-    </div>
-    <div class="center reveal" style="margin-top:44px;">
-      <a href="#" class="btn btn-gold" data-cta>QUERO CONHECER OS PLANOS →</a>
-    </div>
-  </div>
-</section>
-
-<section class="section-paper2" id="oferta">
-  <div class="wrap">
-    <div class="deliver-head reveal">
-      <div class="h2">Tudo que você precisa para sair do<br>“eu acho” e chegar no “agora eu sei”.</div>
-    </div>
-    <div class="deliver-grid">
-      <div class="deliver-card primary reveal">
-        <div class="deliver-tag">Principal ferramenta</div>
-        <div class="deliver-title">Painel Interativo</div>
-        <p class="deliver-desc">Ferramenta online com cálculos automáticos para organizar renda, gastos e os 3 potes.</p>
-      </div>
-      <div class="deliver-card reveal reveal-delay-1">
-        <div class="deliver-tag">Material complementar</div>
-        <div class="deliver-title">Ebook</div>
-        <p class="deliver-desc">Entenda o método por trás da ferramenta e continue aplicando a organização.</p>
-      </div>
-      <div class="deliver-card reveal reveal-delay-2">
-        <div class="deliver-tag">Ação prática</div>
-        <div class="deliver-title">Planner de 30 Dias</div>
-        <p class="deliver-desc">Um plano prático para transformar o diagnóstico em rotina.</p>
-      </div>
-    </div>
-
-    <p class="compare-close reveal">O Básico mostra para onde seu dinheiro está indo.<br><b>O Controle Total ajuda você a decidir o que fazer com ele.</b></p>
-
-    <div class="plans-grid reveal reveal-delay-3">
-      <div class="plan-card">
-        <div class="plan-eyebrow">Plano Básico</div>
-        <p class="plan-desc">O essencial pra enxergar com clareza pra onde vai o seu dinheiro.</p>
-        <ul class="plan-checks">
-          <li><span class="plan-check-icon">✓</span>Painel Interativo (acesso completo)</li>
-          <li><span class="plan-check-icon">✓</span>Ebook "Controle Seu Dinheiro em 25 Minutos"</li>
-          <li><span class="plan-check-icon">✓</span>Planner de 30 Dias</li>
-        </ul>
-        <div class="plan-price-block">
-          <span class="price-old">De R$ 59,90</span>
-          <span class="plan-price-label">Por apenas</span>
-          <span class="price-new">R$ 24,90</span>
-          <span class="plan-price-micro">Pagamento único</span>
-        </div>
-        <p class="plan-blurb">Pra quem já consegue juntar um pouco de dinheiro todo mês, mas quer clareza de verdade.</p>
-        <a href="https://pay.kirvano.com/f2a9d7fc-20d1-493a-8999-e5e35d0e9408" class="btn" data-cta-plan="basico">Quero o Básico →</a>
-        <p class="plan-trust">Pagamento único, acesso imediato</p>
-      </div>
-
-      <div class="plan-card featured">
-        <span class="plan-badge">MAIS COMPLETO</span>
-        <div class="plan-eyebrow">Plano Controle Total</div>
-        <p class="plan-desc">Tudo do Básico + o pacote Controle Total</p>
-        <ul class="plan-checks">
-          <li><span class="plan-check-icon">✓</span>Painel Interativo (acesso completo)</li>
-          <li><span class="plan-check-icon">✓</span>Ebook "Controle Seu Dinheiro em 25 Minutos"</li>
-          <li><span class="plan-check-icon">✓</span>Planner de 30 Dias</li>
-        </ul>
-        <div class="plan-highlight">
-          <span class="plan-highlight-tag">Controle Total</span>
-          <div class="plan-highlight-title">+ CONTROLE TOTAL</div>
-          <p class="plan-highlight-desc">O pacote completo pra quem quer resultado rápido e constância no longo prazo.</p>
-          <ul class="plan-sparkle-list">
-            <li class="featured-item">🛒 Decisão de Compra Inteligente — veja se cabe no seu orçamento antes de comprar</li>
-            <li>Kit "Conte até os Centavos" completo (ebook de 15 páginas + planner de 30 dias + guia de início rápido)</li>
-            <li>3 planilhas de metas de economia (Básico, Intermediário, Avançado)</li>
-            <li>Planilha "Sai do Vermelho" (quitação de dívidas)</li>
-            <li>"Guia de Assinaturas" (como identificar e cancelar gastos recorrentes esquecidos)</li>
-            <li>Guia + Simulador de Juros Compostos (como pequenas economias mensais crescem com o tempo)</li>
-          </ul>
-        </div>
-        <div class="plan-price-block">
-          <span class="price-old">De R$ 89,90</span>
-          <span class="plan-price-label">Por apenas</span>
-          <span class="price-new">R$ 37,00</span>
-          <span class="plan-price-micro">Pagamento único</span>
-        </div>
-        <p class="plan-blurb">Pra quem está determinado a mudar de vida financeira de vez.</p>
-        <a href="https://pay.kirvano.com/c415b5f7-f676-48de-b1c9-2f25defad2c5" class="btn btn-gold" data-cta-plan="premium">Quero o Controle Total →</a>
-        <p class="plan-trust">Satisfação garantida • Compra segura • Privacidade protegida</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <div class="compare-head reveal">
-      <div class="h2">Você pode continuar tentando<br>organizar tudo de cabeça.</div>
-    </div>
-    <div class="compare-table reveal reveal-delay-1">
-      <div class="compare-header"><div>Sem PlanoUP</div><div>Com PlanoUP</div></div>
-      <div class="compare-row"><div class="compare-cell no">"Eu acho que gasto..."</div><div class="compare-cell yes">Eu consigo visualizar meus gastos</div></div>
-      <div class="compare-row"><div class="compare-cell no">"Depois eu vejo isso"</div><div class="compare-cell yes">Plano de 30 dias</div></div>
-      <div class="compare-row"><div class="compare-cell no">Várias contas separadas</div><div class="compare-cell yes">Tudo organizado visualmente</div></div>
-      <div class="compare-row"><div class="compare-cell no">Assinaturas esquecidas</div><div class="compare-cell yes">Gastos recorrentes para revisar</div></div>
-      <div class="compare-row"><div class="compare-cell no">Planilha complicada</div><div class="compare-cell yes">Painel visual</div></div>
-    </div>
-    <p class="compare-close reveal reveal-delay-2">A diferença não é ganhar mais amanhã.<br><b>É entender melhor o que você já tem hoje.</b></p>
-  </div>
-</section>
-
-<section class="section-dark">
-  <div class="wrap">
-    <div class="decision-wrap reveal">
-      <div class="big-receipt">
-        <div class="big-receipt-head">Recibo PlanoUP</div>
-        <div class="receipt-row"><span>Painel interativo</span><span>INCLUSO</span></div>
-        <div class="receipt-row"><span>Ebook</span><span>INCLUSO</span></div>
-        <div class="receipt-row"><span>Planner 30 dias</span><span>INCLUSO</span></div>
-        <div class="receipt-row"><span>Valor normal</span><span>R$ 59,90</span></div>
-        <div class="receipt-row discount-row"><span>Desconto promocional</span><span>− R$ 35,00</span></div>
-        <div class="receipt-total"><span>TOTAL HOJE</span><span>R$ 24,90</span></div>
-        <div class="big-receipt-foot">PAGAMENTO ÚNICO · ACESSO IMEDIATO</div>
-      </div>
-    </div>
-    <div class="decision-copy reveal reveal-delay-1">
-      <p>Você provavelmente já gastou R$ 24,90 em algo que nem lembra.</p>
-      <p>Desta vez, use R$ 24,90 para entender melhor para onde os próximos estão indo.</p>
-    </div>
-    <div class="decision-cta reveal reveal-delay-2">
-      <a href="#" class="btn btn-gold" data-cta>SIM, QUERO COMEÇAR →</a>
-      <div class="decision-micro">Compra segura • Acesso imediato</div>
-    </div>
-  </div>
-</section>
-
-<section id="guarantee-section">
-  <div class="wrap guarantee-wrap reveal">
-    <div class="guarantee-seal"><b>7</b>DIAS DE<br>GARANTIA</div>
-    <div class="h2">Teste. Use. Decida depois.</div>
-    <p class="lede mx-auto">Entre na ferramenta, faça seu diagnóstico e conheça o método. Se estiver dentro das condições da garantia e você decidir que não é para você, solicite o reembolso dentro do prazo aplicável.</p>
-  </div>
-</section>
-
-<section class="section-paper2">
-  <div class="wrap">
-    <div class="faq-head reveal">
-      <div class="h2">Feito pra quem quer clareza —<br>não pra quem quer virar especialista.</div>
-    </div>
-    <p class="lede mx-auto" style="text-align:center;">Você não precisa:</p>
-    <ul class="negative-list reveal reveal-delay-1">
-      <li>Entender fórmulas complicadas</li>
-      <li>Dominar planilha ou Excel</li>
-      <li>Ser contador</li>
-      <li>Decorar termos financeiros</li>
-      <li>Passar horas organizando números</li>
-    </ul>
-    <p class="lede mx-auto reveal reveal-delay-2" style="text-align:center; margin-top:28px;">O painel foi pensado pra quem quer algo simples, visual e rápido de usar — mesmo sem nenhuma experiência com finanças.</p>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <div class="faq-head reveal">
-      <div class="h2">Perguntas frequentes</div>
-    </div>
-    <div class="accordion reveal reveal-delay-1">
-      <div class="accordion-item">
-        <button class="accordion-trigger">Isso é uma planilha?<span class="accordion-icon">+</span></button>
-        <div class="accordion-panel"><div class="accordion-panel-inner">Não. É uma ferramenta online interativa com cálculos automáticos.</div></div>
-      </div>
-      <div class="accordion-item">
-        <button class="accordion-trigger">Preciso entender de finanças?<span class="accordion-icon">+</span></button>
-        <div class="accordion-panel"><div class="accordion-panel-inner">Não. O produto foi criado justamente para quem quer uma forma simples de visualizar o próprio dinheiro.</div></div>
-      </div>
-      <div class="accordion-item">
-        <button class="accordion-trigger">Quanto tempo demora?<span class="accordion-icon">+</span></button>
-        <div class="accordion-panel"><div class="accordion-panel-inner">O fluxo foi desenvolvido para ser concluído em cerca de 25 minutos, embora o tempo possa variar conforme a quantidade de informações que você adicionar.</div></div>
-      </div>
-      <div class="accordion-item">
-        <button class="accordion-trigger">Funciona no celular?<span class="accordion-icon">+</span></button>
-        <div class="accordion-panel"><div class="accordion-panel-inner">Sim, o painel é totalmente responsivo e funciona no celular, tablet e computador.</div></div>
-      </div>
-      <div class="accordion-item">
-        <button class="accordion-trigger">Existe mensalidade?<span class="accordion-icon">+</span></button>
-        <div class="accordion-panel"><div class="accordion-panel-inner">Não. Tanto o plano Básico (R$ 24,90) quanto o Controle Total (R$ 37,00) são pagamento único, sem mensalidade.</div></div>
-      </div>
-      <div class="accordion-item">
-        <button class="accordion-trigger">Qual a diferença entre os planos?<span class="accordion-icon">+</span></button>
-        <div class="accordion-panel"><div class="accordion-panel-inner">O Básico inclui o painel interativo, o ebook e o planner de 30 dias. O Controle Total tem tudo isso e mais um kit completo pra ir além: planilhas de metas, planilha pra sair do vermelho, guia de assinaturas e guia de juros compostos.</div></div>
-      </div>
-      <div class="accordion-item">
-        <button class="accordion-trigger">Quais as formas de pagamento?<span class="accordion-icon">+</span></button>
-        <div class="accordion-panel"><div class="accordion-panel-inner">Cartão de crédito, Pix e boleto, processados com segurança pela plataforma de pagamento.</div></div>
-      </div>
-      <div class="accordion-item">
-        <button class="accordion-trigger">Serve pra quem tem um negócio próprio?<span class="accordion-icon">+</span></button>
-        <div class="accordion-panel"><div class="accordion-panel-inner">Sim. O método dos 3 potes funciona tanto pra organizar as finanças pessoais quanto o caixa de um pequeno negócio ou trabalho autônomo.</div></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section-dark final-cta">
-  <div class="wrap">
-    <div class="h2 reveal">DAQUI A 25 MINUTOS,<br>VOCÊ PODE CONTINUAR SE PERGUNTANDO<br>PARA ONDE SEU DINHEIRO FOI.</div>
-    <div class="final-pause reveal reveal-delay-1">— ou —</div>
-    <div class="h2-lead reveal reveal-delay-1">OU PODE DESCOBRIR.</div>
-
-    <div class="final-product-line reveal reveal-delay-2">Controle Seu Dinheiro em 25 Minutos</div>
-    <div class="final-product-sub reveal reveal-delay-2">Painel + Ebook + Planner</div>
-
-    <div class="final-price reveal reveal-delay-2">
-      <div class="price-badge on-dark" style="align-items:center;">
-        <span class="price-tag-label">A partir de</span>
-        <span class="price-new">R$ 24,90</span>
-      </div>
-    </div>
-
-    <div class="final-cta-btn reveal reveal-delay-3">
-      <a href="#" class="btn btn-gold" data-cta>QUERO COMEÇAR AGORA →</a>
-      <div class="decision-micro" style="margin-top:14px;">Pagamento único • Acesso imediato</div>
-    </div>
-  </div>
-</section>
+</main>
 
 <footer>
-  <div class="wrap">PlanoUP — Controle Seu Dinheiro em 25 Minutos</div>
+  <div class="wrap">
+    <p><b>PlanoUP</b> · Controle Seu Dinheiro em 25 Minutos</p>
+    <p>Os valores mostrados nesta página são ilustrativos. O PlanoUP é uma ferramenta de organização financeira e não substitui consultoria profissional.</p>
+  </div>
 </footer>
 
-<div class="sticky-cta" id="stickyCta">
-  <div class="sticky-price"><div class="amt">R$ 24,90</div><div class="lbl">pagamento único</div></div>
-  <a href="#" class="btn btn-gold" data-cta>COMEÇAR AGORA →</a>
+<div class="sticky-cta" id="stickyCta" aria-hidden="true">
+  <div><div class="s-from">A partir de</div><div class="s-price num">R$ 24,90</div></div>
+  <a href="#oferta" class="btn btn-primary" data-cta tabindex="-1">Ver planos <svg width="18" height="18" aria-hidden="true"><use href="#i-arrow"/></svg></a>
 </div>
 
 <script>
@@ -1072,6 +688,7 @@ function trackEvent(name, params){
   });
 })();
 
+// ViewContent quando os planos aparecem na tela (uma vez)
 let viewContentFired = false;
 const offerObserverTarget = document.querySelector('.plans-grid');
 if (offerObserverTarget && 'IntersectionObserver' in window){
@@ -1104,77 +721,77 @@ document.querySelectorAll('[data-cta-plan]').forEach(el=>{
   });
 });
 
-// Toque em qualquer parte do card do plano leva ao checkout (Clarity mostrou cliques mortos nos cards)
+// Toque em qualquer parte do card do plano leva ao checkout (um único InitiateCheckout, disparado pelo botão)
 document.querySelectorAll('.plan-card').forEach(card=>{
   const link = card.querySelector('a[data-cta-plan]');
   if(!link) return;
   card.addEventListener('click', (e)=>{
-    if(e.target.closest('a')) return;
+    if(e.target.closest('a, summary, details')) return;
     link.click();
   });
 });
 
-const revealEls = document.querySelectorAll('.reveal, .underline-draw, .receipt-row');
+// Revelação suave ao rolar
+const revealEls = document.querySelectorAll('.reveal');
 if ('IntersectionObserver' in window){
   const io = new IntersectionObserver((entries)=>{
     entries.forEach(entry=>{
-      if(entry.isIntersecting){
-        entry.target.classList.add('in-view');
-        io.unobserve(entry.target);
-      }
+      if(entry.isIntersecting){ entry.target.classList.add('in-view'); io.unobserve(entry.target); }
     });
-  }, {threshold:0.15, rootMargin:'0px 0px -8% 0px'});
+  }, {threshold:0.12, rootMargin:'0px 0px -6% 0px'});
   revealEls.forEach(el=>io.observe(el));
 } else {
   revealEls.forEach(el=>el.classList.add('in-view'));
 }
 
-document.querySelectorAll('.receipt, .big-receipt').forEach(receipt=>{
-  const rows = receipt.querySelectorAll('.receipt-row');
-  rows.forEach((row,i)=>{ row.style.transitionDelay = (i*0.06)+'s'; });
-});
-
-document.querySelectorAll('.accordion-trigger').forEach(btn=>{
-  btn.addEventListener('click', ()=>{
-    const item = btn.closest('.accordion-item');
-    const panel = item.querySelector('.accordion-panel');
-    const isOpen = item.classList.contains('open');
-    document.querySelectorAll('.accordion-item.open').forEach(other=>{
-      if(other!==item){
-        other.classList.remove('open');
-        other.querySelector('.accordion-panel').style.maxHeight = null;
-      }
-    });
-    if(isOpen){
-      item.classList.remove('open');
-      panel.style.maxHeight = null;
-    } else {
-      item.classList.add('open');
-      panel.style.maxHeight = panel.scrollHeight + 'px';
-    }
-  });
-});
-
+// Cabeçalho e barra fixa: aparece depois da primeira dobra, some sobre os planos e no encerramento
+const header = document.querySelector('.site-header');
 const stickyCta = document.getElementById('stickyCta');
 const heroEl = document.querySelector('.hero');
 const finalCtaEl = document.querySelector('.final-cta');
-if (stickyCta && heroEl){
-  const heroBottom = ()=> heroEl.getBoundingClientRect().bottom;
-  // Esconde a barra fixa enquanto os planos estão na tela: ela cobria os preços e o toque nela não levava a lugar nenhum
-  const plansEl = document.querySelector('.plans-grid');
-  const plansVisible = ()=>{ if(!plansEl) return false; const r = plansEl.getBoundingClientRect(); return r.top < window.innerHeight && r.bottom > 0; };
-  window.addEventListener('scroll', ()=>{
-    const pastHero = heroBottom() < 0;
-    stickyCta.classList.toggle('visible', pastHero);
-    if(finalCtaEl){
-      const finalRect = finalCtaEl.getBoundingClientRect();
-      const finalVisible = finalRect.top < window.innerHeight * 0.7;
-      stickyCta.classList.toggle('hide-for-cta', finalVisible || plansVisible());
-    } else {
-      stickyCta.classList.toggle('hide-for-cta', plansVisible());
-    }
-  }, {passive:true});
+const plansEl = document.querySelector('.plans-grid');
+function inView(el, margin){ if(!el) return false; const r = el.getBoundingClientRect(); return r.top < window.innerHeight * (margin||1) && r.bottom > 0; }
+function onScroll(){
+  header.classList.toggle('scrolled', window.scrollY > 8);
+  if(!stickyCta || !heroEl) return;
+  const pastHero = heroEl.getBoundingClientRect().bottom < 80;
+  stickyCta.classList.toggle('visible', pastHero);
+  stickyCta.classList.toggle('hide-for-cta', inView(plansEl) || inView(finalCtaEl, 0.85));
 }
+window.addEventListener('scroll', onScroll, {passive:true});
+onScroll();
+
+// Demonstração interativa (valores só na tela: nada é salvo nem enviado)
+(function(){
+  const $ = id => document.getElementById(id);
+  const r = $('d-renda'); if(!r) return;
+  const ess = $('d-ess'), est = $('d-est'), ass = $('d-ass');
+  const brl = v => 'R$ ' + Math.round(v).toLocaleString('pt-BR');
+  const pct = v => Math.round(v) + '%';
+  function fill(el){ const p = (el.value - el.min) / (el.max - el.min) * 100; el.style.setProperty('--p', p + '%'); }
+  function status(el, ok, warn, okText, warnText, badText){ el.className = ok ? 'ok' : (warn ? 'warn' : 'bad'); el.textContent = ok ? okText : (warn ? warnText : badText); }
+  function update(){
+    const renda = +r.value, e = +ess.value, s = +est.value, a = +ass.value;
+    const total = e + s + a, sobra = renda - total;
+    [r, ess, est, ass].forEach(fill);
+    $('o-renda').textContent = brl(renda); $('o-ess').textContent = brl(e); $('o-est').textContent = brl(s); $('o-ass').textContent = brl(a);
+    const base = Math.max(renda, total);
+    const w = v => (v / base * 100) + '%';
+    $('b-ess').style.width = w(e); $('b-est').style.width = w(s); $('b-ass').style.width = w(a); $('b-sob').style.width = w(Math.max(sobra,0));
+    $('p-ess').textContent = pct(e/renda*100); $('p-est').textContent = pct(s/renda*100); $('p-ass').textContent = pct(a/renda*100); $('p-sob').textContent = pct(Math.max(sobra,0)/renda*100);
+    $('o-sobra').textContent = (sobra < 0 ? '− ' : '') + brl(Math.abs(sobra));
+    $('leftover').classList.toggle('neg', sobra < 0);
+    const tE = renda*.55, tS = renda*.25, tF = renda*.20;
+    $('t-ess').textContent = brl(tE); $('u-ess').textContent = brl(e);
+    $('t-est').textContent = brl(tS); $('u-est').textContent = brl(s + a);
+    $('t-fut').textContent = brl(tF); $('u-fut').textContent = brl(Math.max(sobra,0));
+    status($('s-ess'), e <= tE, e <= tE*1.1, 'dentro da meta', 'um pouco acima', 'acima da meta');
+    status($('s-est'), s + a <= tS, s + a <= tS*1.15, 'dentro da meta', 'um pouco acima', 'acima da meta');
+    status($('s-fut'), sobra >= tF, sobra > 0, 'meta atingida', 'abaixo da meta', 'sem sobra');
+  }
+  [r, ess, est, ass].forEach(el => el.addEventListener('input', update));
+  update();
+})();
 </script>
 </body>
 </html>
